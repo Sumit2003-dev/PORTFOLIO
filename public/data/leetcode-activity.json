@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "syncedAt": "2026-11-29T16:36:14.463909+00:00",
+  "syncedAt": "2026-11-30T04:50:08.210369+00:00",
   "provider": "leetcode-graphql",
   "provenance": "Official LeetCode GraphQL public profile endpoint",
   "username": "sumit2003dev",
@@ -22,14 +22,9 @@
   "submissionsTotal": 392,
   "activityCalendar": {
     "daysCount": 367,
-    "startDate": "2025-11-28",
-    "endDate": "2026-11-29",
+    "startDate": "2025-11-29",
+    "endDate": "2026-11-30",
     "days": [
-      {
-        "date": "2025-11-28",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-11-29",
         "count": 0,
@@ -1859,6 +1854,11 @@
         "date": "2026-11-29",
         "count": 1,
         "level": 1
+      },
+      {
+        "date": "2026-11-30",
+        "count": 0,
+        "level": 0
       }
     ]
   }
