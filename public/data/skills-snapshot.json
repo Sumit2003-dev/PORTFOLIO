@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-01T12:41:33.758802+00:00",
+  "syncedAt": "2026-12-02T13:20:56.643282+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Bharti",
@@ -2422,7 +2422,7 @@
       "title": "Model Armor: Securing AI Deployments",
       "category": "Security & IAM",
       "earnedDate": "Jun 22, 2026",
-      "description": "This course reviews the essential security features of Model Armor and equips you to work with the service. You’ll learn about the security risks associated with LLMs and how Model Armor protects your AI apps. Explore other content in the Gemini Agent Ready (GEAR) program.",
+      "description": "This course reviews the essential security features of Model Armor and equips you to work with the service. You’ll learn about the security risks associated with LLMs and how Model Armor protects your AI apps.",
       "skills": [
         "Google Cloud",
         "Security"

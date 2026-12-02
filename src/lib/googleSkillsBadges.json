@@ -2405,7 +2405,7 @@
     "title": "Model Armor: Securing AI Deployments",
     "category": "Security & IAM",
     "earnedDate": "Jun 22, 2026",
-    "description": "This course reviews the essential security features of Model Armor and equips you to work with the service. You’ll learn about the security risks associated with LLMs and how Model Armor protects your AI apps. Explore other content in the Gemini Agent Ready (GEAR) program.",
+    "description": "This course reviews the essential security features of Model Armor and equips you to work with the service. You’ll learn about the security risks associated with LLMs and how Model Armor protects your AI apps.",
     "skills": [
       "Google Cloud",
       "Security"
