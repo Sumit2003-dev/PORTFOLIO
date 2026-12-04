@@ -2088,7 +2088,7 @@
     "title": "Enterprise Agents and Use Cases",
     "category": "Cloud Infrastructure",
     "earnedDate": "Jul 5, 2026",
-    "description": "Discover how AI agents drive business impact. You’ll map agent types to your KPIs and explore use cases that solve real bottlenecks. Then, learn how Gemini Enterprise empowers you to build and orchestrate the right agents—from no-code to high-code solutions. Explore other content in the Gemini Agent Ready (GEAR) program.",
+    "description": "Discover how AI agents drive business impact. You will map agent types to your KPIs and explore use cases that solve real bottlenecks. Then, learn how Gemini Enterprise empowers you to build and orchestrate the right agents, from no-code to high-code solutions.",
     "skills": [
       "Google Cloud",
       "Cloud"
@@ -2335,7 +2335,7 @@
     "title": "Build a Certification Study Guide: PMLE",
     "category": "DevOps & SRE",
     "earnedDate": "Jun 28, 2026",
-    "description": "Learn how to use Gemini Notebook to create a personalized study guide for the Professional Machine Learning Engineer (PMLE) certification exam. You'll review Gemini Notebook features, create a notebook, and use the study guide to practice for a certification exam.",
+    "description": "Preparing for the Google Cloud Professional Machine Learning Engineer (PMLE) certification exam requires organizing and reviewing large amounts of study material. In this course, you will learn how to use Gemini Notebook as a personalized study tool to build a custom study guide and streamline your exam preparation.\n\n\nYou will review key Gemini Notebook features and explore how a dedicated project notebook supports certification readiness. Throughout the lessons, you will follow the process for adding and managing your study sources, create effective prompts tailored to exam preparation, and use interactive study modes to practice concepts, reinforce your understanding, and maximize your learning before exam day.",
     "skills": [
       "Google Cloud",
       "DevOps"
