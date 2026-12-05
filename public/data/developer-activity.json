@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-05T04:57:02.350653+00:00",
+  "syncedAt": "2026-12-05T16:40:22.919490+00:00",
   "github": {
     "username": "Sumit2003-dev",
     "name": "Sumit Kumar ",
@@ -2010,17 +2010,17 @@
     "provenance": "Official LeetCode GraphQL public profile endpoint",
     "username": "sumit2003dev",
     "profileUrl": "https://leetcode.com/u/sumit2003dev/",
-    "ranking": 339715,
+    "ranking": 339855,
     "avatarUrl": "https://assets.leetcode.com/users/sumit2003dev/avatar_1793444124.png",
     "totalSolved": 397,
     "easySolved": 108,
     "mediumSolved": 214,
     "hardSolved": 75,
     "totalQuestions": {
-      "all": 4129,
+      "all": 4133,
       "easy": 978,
-      "medium": 2155,
-      "hard": 996
+      "medium": 2158,
+      "hard": 997
     },
     "contestRating": null,
     "contestGlobalRank": null,
@@ -3868,7 +3868,7 @@
       ]
     },
     "status": "success",
-    "syncedAt": "2026-12-05T04:57:02.350653+00:00"
+    "syncedAt": "2026-12-05T16:40:22.919490+00:00"
   },
   "provenance": {
     "github": "Official GitHub REST API v3 & jogruber contribution transcript",
