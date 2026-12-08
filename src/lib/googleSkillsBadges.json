@@ -1597,10 +1597,10 @@
   },
   {
     "id": "gcp-25509453",
-    "title": "Orchestrate Multi-agent Workflows with Gemini Enterprise",
+    "title": "Orchestrate Multi-agent Workflows with Gemini",
     "category": "Generative AI",
     "earnedDate": "Jul 14, 2026",
-    "description": "Complete the introductory Orchestrate Multi-Agent Workflows with Gemini Enterprise skill badge to demonstrate skills in the following: using agentic assistants powered by Gemini Enterprise to unify data across first- and third-party sources, develop multimedia marketing materials, and automate business actions across systems.\n\nSkill badges validate your practical knowledge on specific products through hands-on labs and challenge assessments. Earn a badge by completing a course or jump straight into the challenge lab to get your badge today. Badges prove your proficiency, enhance your professional profile, and ultimately lead to increased career opportunities. Visit your profile to track badges you’ve earned. Explore other content in the Gemini Agent Ready (GEAR) program.",
+    "description": "Complete the introductory Orchestrate Multi-agent Workflows with Gemini skill badge to demonstrate skills in the following: using agentic assistants powered by Gemini to unify data across first- and third-party sources, develop multimedia marketing materials, and automate business actions across systems.\n Skill badges validate your practical knowledge on specific products through hands-on labs and challenge assessments. Earn a badge by completing a course or jump straight into the challenge lab to get your badge today. Badges prove your proficiency, enhance your professional profile, and ultimately lead to increased career opportunities. Visit your profile to track badges you’ve earned. Explore other content in the Gemini Agent Ready (GEAR) program.",
     "skills": [
       "Gemini"
     ],
@@ -2127,10 +2127,10 @@
   },
   {
     "id": "gcp-25338350",
-    "title": "Create Your First Gemini Enterprise Application",
+    "title": "Create Your First Gemini Application",
     "category": "Generative AI",
     "earnedDate": "Jul 5, 2026",
-    "description": "Create your first Gemini Enterprise application to earn a skill badge! Connect diverse data sources to your application to build a powerful, unified search and analysis engine. Master advanced capabilities like deep research agents, multi-agent ideation, and Gemini Notebook for focused analysis. Explore other content in the Gemini Agent Ready (GEAR) program.",
+    "description": "Create your first Gemini application to earn a skill badge! Connect diverse data sources to your application to build a powerful, unified search and analysis engine. Master advanced capabilities like deep research agents, multi-agent ideation, and Gemini Notebook for focused analysis. Explore other content in the Gemini Agent Ready (GEAR) program.  Skill badges validate your practical knowledge on specific products through hands-on labs and challenge assessments. Earn a badge by completing a course or jump straight into the challenge lab to get your badge today. Badges prove your proficiency, enhance your professional profile, and ultimately lead to increased career opportunities. Visit your profile to track badges you’ve earned.",
     "skills": [
       "Gemini"
     ],
