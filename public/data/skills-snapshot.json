@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-08T08:51:17.686159+00:00",
+  "syncedAt": "2026-12-09T01:30:52.850611+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Bharti",
@@ -2488,10 +2488,10 @@
     },
     {
       "id": "gcp-25034308",
-      "title": "Machine Learning Operations (MLOps) with Agent Platform: Model Evaluation",
+      "title": "Machine Learning Operations (MLOps): Model Evaluation",
       "category": "Cloud Infrastructure",
       "earnedDate": "Jun 20, 2026",
-      "description": "This course equips machine learning practitioners with the essential tools, techniques, and best practices for evaluating both generative and predictive AI models. Model evaluation is a critical discipline for ensuring that ML systems deliver reliable, accurate, and high-performing results in production.\nParticipants will gain a deep understanding of various evaluation metrics, methodologies, and their appropriate application across different model types and tasks. The course will emphasize the unique challenges posed by generative AI models and provide strategies for tackling them effectively. By leveraging Google Cloud's Agent Platform, participants will learn how to implement robust evaluation processes for model selection, optimization, and continuous monitoring.",
+      "description": "This course equips machine learning practitioners with the essential tools, techniques, and best practices for evaluating both generative and predictive AI models. Model evaluation is a critical discipline for ensuring that ML systems deliver reliable, accurate, and high-performing results in production.\nParticipants will gain a deep understanding of various evaluation metrics, methodologies, and their appropriate application across different model types and tasks. The course will emphasize the unique challenges posed by generative AI models and provide strategies for tackling them effectively. By leveraging Gemini, participants will learn how to implement robust evaluation processes for model selection, optimization, and continuous monitoring.",
       "skills": [
         "Google Cloud",
         "Cloud"
