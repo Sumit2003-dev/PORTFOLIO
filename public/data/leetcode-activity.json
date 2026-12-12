@@ -1,11 +1,11 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-12T00:56:38.915381+00:00",
+  "syncedAt": "2026-12-12T23:28:08.695534+00:00",
   "provider": "leetcode-graphql",
   "provenance": "Official LeetCode GraphQL public profile endpoint",
   "username": "sumit2003dev",
   "profileUrl": "https://leetcode.com/u/sumit2003dev/",
-  "ranking": 338327,
+  "ranking": 337155,
   "avatarUrl": "https://assets.leetcode.com/users/sumit2003dev/avatar_1793444124.png",
   "totalSolved": 400,
   "easySolved": 108,
