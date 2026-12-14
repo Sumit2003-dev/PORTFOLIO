@@ -1,5 +1,35 @@
 [
   {
+    "id": "gcp-30304390",
+    "title": "Arcade Adventure: App Deployment",
+    "category": "Cloud Infrastructure",
+    "earnedDate": "Dec 13, 2026",
+    "description": "Taking an application from a single deployment to a globally scaled, intelligent system is what modern cloud engineering is all about. This adventure puts you straight into the driver's seat, starting with launching Python and Java apps on App Engine and configuring VPC networks. From there, you'll containerize workloads on Google Kubernetes Engine and orchestrate multi-service clusters. To wrap it all up, you'll lock down sensitive data with Cloud KMS and tap into Cloud ML APIs to extract, analyze, and translate text directly from images. Jump in and enjoy the ride!",
+    "skills": [
+      "GKE",
+      "Containers",
+      "Kubernetes"
+    ],
+    "iconType": "kubernetes",
+    "imageUrl": "https://cdn.qwiklabs.com/N3WrYgIgPjUlkGKAEcf8pPzQKDpxO9FaS0jjb4mr7wI%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30304390"
+  },
+  {
+    "id": "gcp-30303747",
+    "title": "Arcade Base Camp December 2026",
+    "category": "Cloud Infrastructure",
+    "earnedDate": "Dec 13, 2026",
+    "description": "Welcome to Base Camp, where you’ll develop key Google Cloud skills (available in Spanish and Portuguese too!) and earn an exclusive credential that will open doors to the cloud for you. No prior experience is required!",
+    "skills": [
+      "Google Cloud",
+      "Compute Engine",
+      "VPC"
+    ],
+    "iconType": "cloud",
+    "imageUrl": "https://cdn.qwiklabs.com/OpeJrsKROBd%2B9vPHHRaLrcuBeZySbjvr5PxD9SlgM00%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30303747"
+  },
+  {
     "id": "gcp-29706133",
     "title": "Implement Multimodal Vector Search with BigQuery",
     "category": "Generative AI",
