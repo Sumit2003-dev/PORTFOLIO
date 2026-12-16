@@ -1,12 +1,12 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-15T04:11:46.819289+00:00",
+  "syncedAt": "2026-12-16T03:18:14.002078+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Bharti",
     "league": "Gold League",
-    "points": 51830,
-    "totalBadges": 194,
+    "points": 53585,
+    "totalBadges": 196,
     "provenance": "Direct server-side sync from public profile HTML",
     "privateDashboard": {
       "streakDays": 12,
@@ -16,6 +16,36 @@
     }
   },
   "badges": [
+    {
+      "id": "gcp-30355292",
+      "title": "Arcade Simulator: Cloud Network Engineer",
+      "category": "Security & IAM",
+      "earnedDate": "Dec 15, 2026",
+      "description": "Welcome to this month's Arcade Simulator, where you'll step into the shoes of a Cloud Network Engineer responsible for connecting, securing, and scaling cloud traffic end-to-end. You will start by building VPC networks, packaging workloads with Docker, and inspecting packet activity through VPC Flow Logs before establishing a high-throughput VPN. From there, you'll configure internal and external load balancers, defend endpoints with Cloud Armor, accelerate content delivery via Cloud CDN, and deploy event-driven Cloud Run functions. Clear this challenge to prove you can architect fast, resilient, and locked-down cloud networks.",
+      "skills": [
+        "Cloud Security",
+        "IAM",
+        "Security Command Center"
+      ],
+      "iconType": "security",
+      "imageUrl": "https://cdn.qwiklabs.com/a5l7QwhpGpWfB0JwhoqaAX38vNaRHt4swpRkpGj7ue0%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30355292"
+    },
+    {
+      "id": "gcp-30351651",
+      "title": "Arcade Voyage: Serverless Functions and Smart APIs",
+      "category": "Security & IAM",
+      "earnedDate": "Dec 15, 2026",
+      "description": "Building resilient cloud systems that scale automatically and understand user data is where real-world engineering comes alive. This voyage puts you straight into the action, starting with deploying event-driven Cloud Run functions from both the console and command line, then configuring custom-metric autoscaling and Cloud Monitoring. From there, you'll lock down IAM permissions, connect multiple VPC networks, and route traffic through an internal load balancer. To wrap it all up, you'll tap into the Natural Language API to extract entities and analyze sentiment from text. Jump in and enjoy the ride!",
+      "skills": [
+        "Cloud Security",
+        "IAM",
+        "Security Command Center"
+      ],
+      "iconType": "security",
+      "imageUrl": "https://cdn.qwiklabs.com/vIP2LEJo8dTcLn8%2BNDv8Bh%2F2n477wjkG6AZ%2F2av9DU4%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30351651"
+    },
     {
       "id": "gcp-30315618",
       "title": "Arcade Trail: Speech AI and GKE Autopilot",
@@ -1894,7 +1924,7 @@
     },
     {
       "id": "gcp-25471102",
-      "title": "AI Boost Bites: Exec Summaries with Gemini Gems",
+      "title": "[DEPRECATED]AI Boost Bites: Exec Summaries with Gemini Gems",
       "category": "Generative AI",
       "earnedDate": "Jul 12, 2026",
       "description": "This video covers how you can create your own Brevity Gem to summarize and transform messy notes or long documents into clear, concise, executive-ready summaries.",
@@ -2041,7 +2071,7 @@
     },
     {
       "id": "gcp-25470954",
-      "title": "AI Boost Bites: Gemini Gems – Your ultimate marketing sidekick",
+      "title": "[DEPRECATED] AI Boost Bites: Gemini Gems – Your ultimate marketing sidekick",
       "category": "Generative AI",
       "earnedDate": "Jul 12, 2026",
       "description": "This video covers how to create your own Gemini Gems, advanced AI capabilities that can automate repetitive tasks and supercharge your productivity.",
