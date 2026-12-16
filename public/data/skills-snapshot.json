@@ -1,10 +1,10 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-16T03:18:14.002078+00:00",
+  "syncedAt": "2026-12-16T18:30:17.246205+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Bharti",
-    "league": "Gold League",
+    "league": "Diamond League",
     "points": 53585,
     "totalBadges": 196,
     "provenance": "Direct server-side sync from public profile HTML",
