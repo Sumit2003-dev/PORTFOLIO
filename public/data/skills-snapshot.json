@@ -1,12 +1,12 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-17T14:43:36.970321+00:00",
+  "syncedAt": "2026-12-17T20:06:54.511129+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Bharti",
     "league": "Diamond League",
-    "points": 53585,
-    "totalBadges": 196,
+    "points": 53995,
+    "totalBadges": 197,
     "provenance": "Direct server-side sync from public profile HTML",
     "privateDashboard": {
       "streakDays": 12,
@@ -16,6 +16,21 @@
     }
   },
   "badges": [
+    {
+      "id": "gcp-30413261",
+      "title": "'Tis the Season",
+      "category": "Cloud Infrastructure",
+      "earnedDate": "Dec 17, 2026",
+      "description": "Celebrate the holiday season by unwrapping a festive lineup of hands-on labs. This seasonal little treat drops you straight into the action, starting with mastering Cloud Shell and gcloud, securing a compromised VM, and attaching persistent storage. From there, you'll spin up a VM to process real earthquake data, test network latency across regions, and configure a passthrough load balancer. To wrap up the holiday rush, you'll deploy containerized apps and manage rolling updates with Kubernetes Engine. Jump in and enjoy the festive ride!",
+      "skills": [
+        "GKE",
+        "Containers",
+        "Kubernetes"
+      ],
+      "iconType": "kubernetes",
+      "imageUrl": "https://cdn.qwiklabs.com/DAnW%2BVPlnC2gI554vrG37VkyVkEeEVxc%2F3qs%2BFPAGw8%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30413261"
+    },
     {
       "id": "gcp-30355292",
       "title": "Arcade Simulator: Cloud Network Engineer",
