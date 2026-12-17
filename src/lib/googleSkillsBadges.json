@@ -811,7 +811,7 @@
     "title": "Develop AI-Powered Prototypes in Google AI Studio",
     "category": "Generative AI",
     "earnedDate": "Aug 15, 2026",
-    "description": "Complete the introductory Develop AI-Powered Prototypes in Google AI Studio skill badge to demonstrate skills in the following: crafting effective prompts, leveraging multimodal capabilities for image and video analysis, prototyping functional AI-driven applications from templates and text prompts, and utilizing API keys to build and deploy custom AI solutions. Explore other content in the Gemini Enterprise Agent Ready (GEAR) program.",
+    "description": "Complete the introductory Develop AI-Powered Prototypes in Google AI Studio skill badge to demonstrate skills in the following: crafting effective prompts, leveraging multimodal capabilities for image and video analysis, prototyping functional AI-driven applications from templates and text prompts, and utilizing API keys to build and deploy custom AI solutions. Explore other content in the Gemini Agent Ready (GEAR) program.",
     "skills": [
       "Google Cloud",
       "Generative"
@@ -1101,7 +1101,7 @@
     "title": "Engineer AI Agents with Agent Development Kit (ADK)",
     "category": "Cloud Infrastructure",
     "earnedDate": "Aug 7, 2026",
-    "description": "Complete the intermediate Engineer AI Agents with Agent Development Kit (ADK) skill badge by completing this course to demonstrate skills in the following: formulating real-world language model research problems; building a simple tokenizer; preparing a dataset for training a transformer language model; running the training loop of a small language model. Explore other content in the Gemini Enterprise Agent Ready (GEAR) program.",
+    "description": "Complete the intermediate Engineer AI Agents with Agent Development Kit (ADK) in Gemini platform skill badge by completing this course to demonstrate skills in the following: formulating real-world language model research problems; building a simple tokenizer; preparing a dataset for training a transformer language model; running the training loop of a small language model. Explore other content in the Gemini Agent Ready (GEAR) program.",
     "skills": [
       "Google Cloud",
       "Cloud"
