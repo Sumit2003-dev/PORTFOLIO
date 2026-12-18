@@ -34,7 +34,7 @@ Engineered with a **dark ember aesthetic** (`#060c14` / `#FF6A00`), real-time **
 | **B.Tech — CSE (AI & DS)** | **CGPA 7.98 / 10** | Shri Ramswaroop Memorial University (SRMU, 2023–2027) · Sem VI SGPA 8.26 |
 | **Senior Secondary (CBSE XII)** | **87.4%** | PM SHRI Kendriya Vidyalaya, Aliganj, Lucknow (PCM, 2022–2023) |
 | **Secondary (CBSE X)** | **75.4%** | Army Public School, Binnaguri, West Bengal (2020–2021) |
-| **Google Cloud Skills Boost** | **Diamond League (#18)** | [198 Skill Badges · 53,995 Points · 12-Day Streak](https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9) · 882 Lessons · 368 Labs · 301 Checks · 171 Courses · 33 Games · 9 Paths *(progress & streak: private dashboard)* |
+| **Google Cloud Skills Boost** | **Diamond League (#18)** | [198 Skill Badges · 54,277 Points · 12-Day Streak](https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9) · 882 Lessons · 368 Labs · 301 Checks · 171 Courses · 33 Games · 9 Paths *(progress & streak: private dashboard)* |
 | **Competitive Programming** | **405 Solved · Rating: 1,460** *(private, 2 contests)* | [LeetCode (@sumit2003dev)](https://leetcode.com/u/sumit2003dev/) · 109 Easy · 218 Medium · 78 Hard · 88.85% Acceptance · 160 Active Days · 72-Day Max Streak |
 | **Hackathons & Honors** | **Top 10 Finish** | VIVEKA: The Intelligence 5.0 (Techfest 2k26) · KarigarSetu |
 
