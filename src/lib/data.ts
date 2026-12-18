@@ -5,13 +5,13 @@ export const profile = {
   fullName: "Sumit Kumar Bharti",
   title: "Data Scientist",
   roles: ["Data Scientist", "AI Engineer", "Machine Learning Developer"],
-  currentRole: "Machine Learning Intern · FlyRank AI",
+  currentRole: "ML Engineering Intern · FlyRank AI (Jul–Dec 2026)",
   tagline:
     "I'm a Data Scientist and AI/ML developer interested in building practical machine learning systems. I work with Python, predictive modelling, NLP and RAG, turning ideas and real-world problems into working applications.",
   short: "Data Scientist and AI/ML developer building practical machine learning systems, predictive models, and context-grounded RAG applications.",
   description: [
-    "Final-year Computer Science & Engineering student specialising in Artificial Intelligence and Data Science, currently gaining hands-on industry experience as a Machine Learning Intern at FlyRank AI.",
-    "I have a proven record of building and deploying end-to-end ML applications, with strong skills in Python, Scikit-learn and data visualisation — translating academic training into production-oriented outcomes. I actively learn and build on Google Cloud, standing in the Diamond League on Google Cloud Skills Boost with 197 skill badges, 53,995 points, and a continuous learning streak. I'm also an active member of GDG (Google Developer Group) Lucknow and hold a Google Developer Program premium tier membership, staying engaged with the broader developer community beyond coursework.",
+    "Final-year Computer Science & Engineering student specialising in Artificial Intelligence and Data Science, who completed a Machine Learning Engineering Internship at FlyRank AI (July 1 – December 1, 2026), qualifying in both Machine Learning and AI Fluency tracks with 36 completed assignments, 2 accepted capstones, and 20 verified Anthropic Academy courses.",
+    "I have a proven record of building and deploying end-to-end ML applications, with strong skills in Python, Scikit-learn and data visualisation — translating academic training into production-oriented outcomes. I actively learn and build on Google Cloud, standing in the Diamond League on Google Cloud Skills Boost with 198 skill badges, 53,995 points, and a continuous learning streak. I'm also an active member of GDG (Google Developer Group) Lucknow and hold a Google Developer Program premium tier membership, staying engaged with the broader developer community beyond coursework.",
     "I'm actively expanding my expertise in Generative AI, RAG systems and LLMs through applied academic and industry projects.",
   ],
   email: "sumit.ku5981@gmail.com",
@@ -38,7 +38,7 @@ export const profile = {
 export const stats = [
   { label: "Projects", value: 6, suffix: "+" },
   { label: "Certificates", value: 56, suffix: "+" },
-  { label: "Cloud Badges", value: 197, suffix: "+" },
+  { label: "Cloud Badges", value: 198, suffix: "+" },
   { label: "Internships", value: 1, suffix: "" },
 ];
 
@@ -146,21 +146,21 @@ export const projects: Project[] = [
     id: "flyrank-ml-internship",
     index: "02",
     title: "FlyRank AI — ML Internship Case Study",
-    category: "Machine Learning · Industry Internship",
+    category: "Machine Learning · Internship (Jul–Dec 2026)",
     blurb:
-      "Content-opportunity scoring framework as an ML ranking problem — evaluating models against Precision@50 across assignment milestones.",
+      "Completed ML Engineering & AI Fluency internship — 36 practical assignments, 2 accepted capstones, and Precision@50 ranking models.",
     description:
-      "Machine Learning Internship practical deliverables and experimental work at FlyRank AI. Developed and evaluated content-opportunity ranking models against Precision@50 across structured assignment milestones (ML-01–ML-04), building data ingestion pipelines and training experiments while exploring Vertex AI, fine-tuning fundamentals, and LLM evaluation workflows.",
+      "Completed Machine Learning Engineering Internship at FlyRank AI (July 1 – December 1, 2026), independently qualifying in both Machine Learning (10/5 assignments) and AI Fluency (26/5 assignments) tracks with 223.5 estimated hours and 20 verified Anthropic Academy courses. Culminated in the accepted 'Google Search Ranking & Discoverability Capstone' and 'General AI Fluency · Impact Project', with signed CEO recommendation letter and verified completion certificates on file.",
     problem:
       "Identifying high-potential content opportunities requires scalable, automated ranking models rather than manual heuristics.",
     solution:
-      "Designed and trained ML ranking models, benchmarked against Precision@50, and created versioned, reproducible data contracts with HuggingFace.",
+      "Designed and evaluated ML ranking models against Precision@50, built data wrangling, embeddings, clustering, and intent-opportunity pipelines, and shipped 2 accepted capstones alongside 36 reviewed assignments.",
     architecture:
-      "HuggingFace Warehouse → Data Contract Validation → Feature Extraction → ML Ranking Model → Precision@50 Evaluation",
+      "HuggingFace Warehouse → Data Contract Validation → Embeddings & Clustering → ML Ranking Model → Precision@50 Evaluation",
     metrics: [
-      { label: "Evaluation", value: "Precision@50" },
-      { label: "Milestones", value: "ML-01–04" },
-      { label: "Data Pipeline", value: "HuggingFace" },
+      { label: "Assignments", value: "36 Completed" },
+      { label: "Capstones", value: "2/2 Accepted" },
+      { label: "Est. Hours", value: "223.5 hrs" },
     ],
     tech: ["Python", "Scikit-learn", "Ranking Models", "Data Contracts", "HuggingFace", "Git"],
     github: "https://github.com/Sumit2003-dev/flyrank-ml-internship",
@@ -362,16 +362,16 @@ export const education = [
 /* ================= ACHIEVEMENTS ================= */
 export const achievements = [
   { label: "Diamond League Rank", value: 18, suffix: "th", prefix: "#", icon: "trophy" },
-  { label: "Cloud Skill Badges", value: 197, suffix: "+", icon: "repo" },
+  { label: "Cloud Skill Badges", value: 198, suffix: "+", icon: "repo" },
   { label: "Arcade Points", value: 53995, suffix: "", icon: "trophy" },
   { label: "Events & Study Jams", value: 10, suffix: "+", icon: "git" },
 ];
 
 export const leetcode = [
-  { label: "Problems Solved", value: 404, suffix: "+" },
+  { label: "Problems Solved", value: 405, suffix: "+" },
   { label: "Contest Rating", value: null as number | null, suffix: "" },
-  { label: "Medium / Hard", value: 295, suffix: "" },
-  { label: "Hard Solved", value: 77, suffix: "" },
+  { label: "Medium / Hard", value: 296, suffix: "" },
+  { label: "Hard Solved", value: 78, suffix: "" },
 ];
 
 export const githubStats = [

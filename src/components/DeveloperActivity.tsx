@@ -39,6 +39,16 @@ interface LeetCodeActivityData {
   contestRating?: number | null;
   contestGlobalRank?: number | null;
   submissionsTotal?: number | null;
+  privateDashboard?: {
+    contestRating?: number | null;
+    contestsAttended?: number | null;
+    acceptanceRate?: number | null;
+    totalActiveDays?: number | null;
+    maxStreak?: number | null;
+    badgesCount?: number | null;
+    lastManualVerification?: string;
+    provenance?: string;
+  };
   activityCalendar?: {
     daysCount: number;
     startDate: string;
@@ -221,7 +231,14 @@ export default function DeveloperActivity() {
   const easySolved = typeof data?.easySolved === "number" ? data.easySolved : null;
   const mediumSolved = typeof data?.mediumSolved === "number" ? data.mediumSolved : null;
   const hardSolved = typeof data?.hardSolved === "number" ? data.hardSolved : null;
-  const contestRating = typeof data?.contestRating === "number" ? data.contestRating : null;
+  const publicContestRating = typeof data?.contestRating === "number" ? data.contestRating : null;
+  const privateContestRating =
+    typeof data?.privateDashboard?.contestRating === "number"
+      ? data.privateDashboard.contestRating
+      : null;
+  const contestRating = publicContestRating ?? privateContestRating;
+  const isContestRatingPrivate = publicContestRating === null && privateContestRating !== null;
+  const contestsAttended = data?.privateDashboard?.contestsAttended ?? null;
   const submissionsTotal = typeof data?.submissionsTotal === "number" ? data.submissionsTotal : null;
 
   const startDateFormatted = data?.activityCalendar?.startDate ? formatDate(data.activityCalendar.startDate) : null;
@@ -290,13 +307,13 @@ export default function DeveloperActivity() {
         {/* 4 Premium Metric Cards Across the Top */}
         <div data-reveal className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {/* Card 1: Total Problems Solved */}
-          <div className="glass relative overflow-hidden rounded-2xl border border-white/10 p-4 sm:p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-ember-500/40 hover:shadow-glow">
-            <div className="flex items-center justify-between">
-              <span className="grid h-8 w-8 place-items-center rounded-xl bg-ember-500/15 text-ember-400">
+          <div className="glass relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 p-4 sm:p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-ember-500/40 hover:shadow-glow">
+            <div className="flex items-center justify-between gap-2">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-ember-500/15 text-ember-400">
                 <Trophy className="h-4 w-4" />
               </span>
-              <span className="font-mono text-[10px] text-ember-400/90 bg-ember-500/10 px-2 py-0.5 rounded-full border border-ember-500/20">
-                All Difficulties
+              <span className="shrink-0 whitespace-nowrap font-mono text-[9px] sm:text-[10px] text-ember-400/90 bg-ember-500/10 px-2 py-0.5 rounded-full border border-ember-500/20">
+                All Tiers
               </span>
             </div>
             <div className="mt-4">
@@ -362,13 +379,20 @@ export default function DeveloperActivity() {
           </div>
 
           {/* Card 4: Contest Rating */}
-          <div className="glass relative overflow-hidden rounded-2xl border border-white/10 p-4 sm:p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/40 hover:shadow-glow">
-            <div className="flex items-center justify-between">
-              <span className="grid h-8 w-8 place-items-center rounded-xl bg-purple-500/15 text-purple-400">
+          <div className="glass relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 p-4 sm:p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/40 hover:shadow-glow">
+            <div className="flex items-center justify-between gap-2">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-purple-500/15 text-purple-400">
                 <Activity className="h-4 w-4" />
               </span>
-              <span className="font-mono text-[10px] text-purple-400/90 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">
-                Official Rating
+              <span
+                className="shrink-0 whitespace-nowrap font-mono text-[9px] sm:text-[10px] text-purple-400/90 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20"
+                title={
+                  isContestRatingPrivate
+                    ? `Manually verified private dashboard (${contestsAttended ?? 2} contests attended; public API hides rating until 6 contests)`
+                    : "Official public contest rating"
+                }
+              >
+                {isContestRatingPrivate ? "Private" : "Official Rating"}
               </span>
             </div>
             <div className="mt-4">

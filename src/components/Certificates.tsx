@@ -8,7 +8,7 @@ import {
   ProviderId,
   CredentialCategory,
 } from "@/lib/certificatesData";
-import { profile, asset } from "@/lib/data";
+import { profile, asset, stats } from "@/lib/data";
 import { useFadeUp } from "@/hooks/use-scroll";
 import {
   Award,
@@ -512,7 +512,7 @@ export default function Certificates() {
             title="View public profile on Google Cloud Skills Boost"
           >
             <SiGooglecloud className="h-3.5 w-3.5 text-ember-500" />
-            <span>Google Skills (183 Badges)</span>
+            <span>Google Skills ({stats.find((s) => s.label === "Cloud Badges")?.value ?? 198} Badges)</span>
             <ExternalLink className="h-3 w-3" />
           </a>
 

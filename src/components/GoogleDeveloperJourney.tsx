@@ -87,6 +87,13 @@ export default function GoogleDeveloperJourney() {
             league: data.profile?.league || prev.league,
             streakDays: data.profile?.privateDashboard?.streakDays ?? data.profile?.streakDays ?? prev.streakDays,
             leaguePosition: data.profile?.privateDashboard?.leaguePosition ?? data.profile?.leaguePosition ?? prev.leaguePosition,
+            progress: data.profile?.privateDashboard?.progress
+              ? {
+                  ...prev.progress,
+                  ...data.profile.privateDashboard.progress,
+                  lastVerified: data.profile.privateDashboard.progressLastVerified || prev.progress.lastVerified,
+                }
+              : prev.progress,
             lastVerified: data.profile?.privateDashboard?.lastManualVerification || data.profile?.lastVerified || prev.lastVerified,
           }));
           setLastSyncedTime(data.syncedAt || null);
@@ -335,7 +342,7 @@ export default function GoogleDeveloperJourney() {
                 <span className="mx-auto grid h-9 w-9 place-items-center rounded-xl bg-blue-500/15 text-blue-400">
                   <Sparkles className="h-4 w-4" />
                 </span>
-                <p className="mt-3 font-display text-2xl sm:text-3xl text-blue-400">
+                <p className="mt-3 font-display text-xl sm:text-2xl lg:text-[22px] leading-tight text-blue-400">
                   {skillsStats.league}
                 </p>
                 <p className="mt-1 font-condensed text-xs uppercase tracking-wider text-white/60">League Tier</p>
@@ -386,6 +393,42 @@ export default function GoogleDeveloperJourney() {
                 <span className="mt-2 inline-block text-[10px] text-white/40 font-mono">Private Dashboard</span>
               </div>
             </div>
+
+            {/* Verified Learning Progress Breakdown (Private Dashboard) */}
+            {skillsStats.progress && (
+              <div data-reveal className="glass rounded-2xl border border-white/10 p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                  <span className="font-condensed text-xs uppercase tracking-[0.2em] text-blue-400 font-semibold">
+                    Google Skills Learning Progress
+                  </span>
+                  <span className="font-mono text-[10px] text-white/45">
+                    Private Dashboard · Verified {skillsStats.progress.lastVerified}
+                  </span>
+                </div>
+                <div className="mt-3.5 grid grid-cols-3 gap-2.5 sm:gap-3 sm:grid-cols-6">
+                  {[
+                    { label: "Lessons", value: skillsStats.progress.lessons },
+                    { label: "Labs", value: skillsStats.progress.labs },
+                    { label: "Checks", value: skillsStats.progress.checks },
+                    { label: "Courses", value: skillsStats.progress.courses },
+                    { label: "Games", value: skillsStats.progress.games },
+                    { label: "Paths", value: skillsStats.progress.paths },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex flex-col items-center justify-center rounded-xl border border-white/5 bg-white/[0.02] px-2.5 py-3 text-center"
+                    >
+                      <p className="font-display text-lg sm:text-xl text-white tabular-nums">
+                        <StatCounter value={item.value} />
+                      </p>
+                      <p className="mt-1 font-condensed text-[10px] leading-tight uppercase tracking-wider text-white/60">
+                        {item.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Provenance & Synchronization Notice Bar */}
             <div data-reveal className="space-y-2">

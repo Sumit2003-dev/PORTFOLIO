@@ -7,13 +7,13 @@
 [![Vite](https://img.shields.io/badge/Vite-8.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Three.js](https://img.shields.io/badge/Three.js-0.185-black?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Google Cloud](https://img.shields.io/badge/Google_Cloud-Diamond_League_197_Badges-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)](https://cloud.google.com/)
+[![Google Cloud](https://img.shields.io/badge/Google_Cloud-Diamond_League_198_Badges-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)](https://cloud.google.com/)
 
 <p align="center">
   <b>Turning raw data into cinematic intelligence — building models that predict, systems that learn, and products that feel alive.</b>
 </p>
 
-[🌐 Live Portfolio](https://sumit2003-dev.github.io/PORTFOLIO/) • [📄 View Resume](https://github.com/Sumit2003-dev/PORTFOLIO/blob/main/public/uploads/Sumit_Kumar_Bharti_Resume_Updated.pdf) • [💼 LinkedIn](https://www.linkedin.com/in/sumit2003-dev/) • [☁️ Google Skills (197 Badges)](https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9) • [⚡ LeetCode](https://leetcode.com/u/sumit2003dev/) • [📬 Contact](mailto:sumit.ku5981@gmail.com)
+[🌐 Live Portfolio](https://sumit2003-dev.github.io/PORTFOLIO/) • [📄 View Resume](https://github.com/Sumit2003-dev/PORTFOLIO/blob/main/public/uploads/Sumit_Kumar_Bharti_Resume_Updated.pdf) • [💼 LinkedIn](https://www.linkedin.com/in/sumit2003-dev/) • [☁️ Google Skills (198 Badges)](https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9) • [⚡ LeetCode](https://leetcode.com/u/sumit2003dev/) • [📬 Contact](mailto:sumit.ku5981@gmail.com)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 ## 🌌 Overview
 
-A cinematic, performance-obsessed personal portfolio website for **Sumit Kumar**, final-year B.Tech CSE student (AI & Data Science) at Shri Ramswaroop Memorial University (SRMU) and Machine Learning Intern at **FlyRank AI**. 
+A cinematic, performance-obsessed personal portfolio website for **Sumit Kumar**, final-year B.Tech CSE student (AI & Data Science) at Shri Ramswaroop Memorial University (SRMU) and completed Machine Learning Engineering Intern at **FlyRank AI** (Jul–Dec 2026).
 
 Engineered with a **dark ember aesthetic** (`#060c14` / `#FF6A00`), real-time **Three.js WebGL 3D scenes**, smooth 60fps momentum physics via **Lenis & GSAP**, and the **Ask Sumit AI assistant** backed by an instant grounded semantic engine with zero client-side API key exposure.
 
@@ -34,8 +34,8 @@ Engineered with a **dark ember aesthetic** (`#060c14` / `#FF6A00`), real-time **
 | **B.Tech — CSE (AI & DS)** | **CGPA 7.98 / 10** | Shri Ramswaroop Memorial University (SRMU, 2023–2027) · Sem VI SGPA 8.26 |
 | **Senior Secondary (CBSE XII)** | **87.4%** | PM SHRI Kendriya Vidyalaya, Aliganj, Lucknow (PCM, 2022–2023) |
 | **Secondary (CBSE X)** | **75.4%** | Army Public School, Binnaguri, West Bengal (2020–2021) |
-| **Google Cloud Skills Boost** | **Diamond League (#18)** | [197 Verified Skill Badges · 53,995 Points · 12-Day Streak](https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9) |
-| **Competitive Programming** | **404 Solved · Contest Rating: Unavailable** | [LeetCode (@sumit2003dev)](https://leetcode.com/u/sumit2003dev/) · 109 Easy · 218 Medium · 77 Hard |
+| **Google Cloud Skills Boost** | **Diamond League (#18)** | [198 Skill Badges · 53,995 Points · 12-Day Streak](https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9) · 882 Lessons · 368 Labs · 301 Checks · 171 Courses · 33 Games · 9 Paths *(progress & streak: private dashboard)* |
+| **Competitive Programming** | **405 Solved · Rating: 1,460** *(private, 2 contests)* | [LeetCode (@sumit2003dev)](https://leetcode.com/u/sumit2003dev/) · 109 Easy · 218 Medium · 78 Hard · 88.85% Acceptance · 160 Active Days · 72-Day Max Streak |
 | **Hackathons & Honors** | **Top 10 Finish** | VIVEKA: The Intelligence 5.0 (Techfest 2k26) · KarigarSetu |
 
 ---
@@ -60,7 +60,7 @@ Engineered with a **dark ember aesthetic** (`#060c14` / `#FF6A00`), real-time **
 | Project | Category | Key Highlights & Stack |
 | :--- | :--- | :--- |
 | **[BeyondWord](https://github.com/Sumit2003-dev/AI-Based-Emotion-Recognition-from-Text)** | Deep Learning / NLP | PyTorch transformer emotion classifier evaluating 8 emotion classes with calibrated confidence probabilities; FastAPI, React. |
-| **[FlyRank AI — ML Internship](https://github.com/Sumit2003-dev/flyrank-ml-internship)** | ML Ranking | Content-opportunity scoring framework evaluated against **Precision@50**; HuggingFace versioned data contracts. |
+| **[FlyRank AI — ML Internship](https://github.com/Sumit2003-dev/flyrank-ml-internship)** | ML Ranking | Completed Jul–Dec 2026 · 36 assignments, 2/2 accepted capstones (*Google Search Ranking & Discoverability*), 20 Anthropic Academy courses, **Precision@50**. |
 | **[GyanVerse AI](https://github.com/Sumit2003-dev/GyanVerse-AI)** | GenAI / RAG | Capstone RAG system using Sentence Transformers, FAISS/ChromaDB vector indexing, and prompt-augmented LLM synthesis with Streamlit. |
 | **[RailSaarthi](https://github.com/Sumit2003-dev/RailDristhi)** | ML / Hackathon | Smart India Hackathon prototype (SIH26028, Team Garuda X) train ETA prediction deviations, delay root-cause analysis, and zonal control room concept. |
 | **[Student Performance Prediction](https://nextgrade.netlify.app)** | Analytics & ML | 1,200 records analyzed with Gradient Boosting (**R² 0.85**, 5-fold CV R² 0.83); Flask REST API, deployed at nextgrade.netlify.app. |
@@ -176,7 +176,7 @@ This repository includes a preconfigured GitHub Actions workflow in [`.github/wo
 * **LinkedIn**: [linkedin.com/in/sumit2003-dev](https://www.linkedin.com/in/sumit2003-dev/)
 * **GitHub**: [@Sumit2003-dev](https://github.com/Sumit2003-dev)
 * **LeetCode**: [@sumit2003dev](https://leetcode.com/u/sumit2003dev/)
-* **Google Skills Boost**: [197 Badges · Diamond League (#18)](https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9)
+* **Google Skills Boost**: [198 Badges · Diamond League (#18)](https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9)
 * **Credly**: [sumitdev2003 Badges](https://www.credly.com/users/sumitdev2003/badges)
 * **Google Developer Profile**: [g.dev/sumit2003dev](https://g.dev/sumit2003dev)
 * **Location**: Lucknow, Uttar Pradesh, India

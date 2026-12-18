@@ -37,13 +37,22 @@ export interface GoogleDevBadge {
    NOT live real-time API feeds.
    ======================================================================== */
 export const skillsBoostStats = {
-  skillBadges: 197,
+  skillBadges: 198,
   points: 53995,
   league: "Diamond League",
   streakDays: 12,
   leaguePosition: 18,
-  lastVerified: "November 2026",
-  provenance: "Server-side synchronization snapshot from public profile",
+  progress: {
+    lessons: 882,
+    checks: 301,
+    labs: 368,
+    courses: 171,
+    paths: 9,
+    games: 33,
+    lastVerified: "December 18, 2026",
+  },
+  lastVerified: "December 2026",
+  provenance: "Server-side synchronization snapshot from public profile (progress from private dashboard)",
   profileUrl: "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   credlyUrl: "https://www.credly.com/users/sumitdev2003/badges",
 };
@@ -250,7 +259,7 @@ export const gdgLucknow = {
 
 /* ========================================================================
    4. Authentic Google Cloud Skills Boost Badge Catalog
-   All 179 entries extracted directly from the public profile transcript,
+   Entries extracted directly from the public profile transcript,
    each with its original CDN artwork and individual verification URL.
    ======================================================================== */
 export const verifiedSkillBadges: GoogleSkillBadge[] = (rawSkillBadges as Array<Record<string, unknown>>).map((b) => ({

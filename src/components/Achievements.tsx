@@ -43,6 +43,11 @@ export default function Achievements() {
     ranking?: number;
     submissionsTotal?: number;
     contestRating?: number | null;
+    privateDashboard?: {
+      contestRating?: number | null;
+      contestsAttended?: number | null;
+      lastManualVerification?: string;
+    };
   } | null>(null);
 
   const [githubData, setGithubData] = useState<{
@@ -173,8 +178,11 @@ export default function Achievements() {
 
   // LeetCode live metrics
   const liveLeetcode = useMemo(() => {
-    const totalSolved = leetcodeData?.totalSolved ?? defaultLeetcode[0].value ?? 404;
-    const rating = leetcodeData?.contestRating ?? defaultLeetcode[1].value;
+    const totalSolved = leetcodeData?.totalSolved ?? defaultLeetcode[0].value ?? 405;
+    const publicRating = leetcodeData?.contestRating ?? defaultLeetcode[1].value;
+    const privateRating = leetcodeData?.privateDashboard?.contestRating ?? null;
+    const rating = publicRating ?? privateRating;
+    const isPrivateRating = publicRating === null && privateRating !== null;
     const medHard =
       leetcodeData && typeof leetcodeData.mediumSolved === "number" && typeof leetcodeData.hardSolved === "number"
         ? leetcodeData.mediumSolved + leetcodeData.hardSolved
@@ -182,10 +190,10 @@ export default function Achievements() {
     const hardSolved = leetcodeData?.hardSolved ?? defaultLeetcode[3].value;
 
     return [
-      { label: "Problems Solved", value: totalSolved, suffix: "+" },
-      { label: "Contest Rating", value: rating, suffix: "" },
-      { label: "Medium / Hard", value: medHard, suffix: "" },
-      { label: "Hard Solved", value: hardSolved, suffix: "" },
+      { label: "Problems Solved", value: totalSolved, suffix: "+", note: "" },
+      { label: "Contest Rating", value: rating, suffix: "", note: isPrivateRating ? "Private Dashboard" : "" },
+      { label: "Medium / Hard", value: medHard, suffix: "", note: "" },
+      { label: "Hard Solved", value: hardSolved, suffix: "", note: "" },
     ];
   }, [leetcodeData]);
 
@@ -278,17 +286,24 @@ export default function Achievements() {
                 <ExternalLink className="h-3 w-3" />
               </a>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 items-stretch">
               {liveLeetcode.map((l) => (
-                <div key={l.label} className="text-center rounded-xl bg-white/[0.02] border border-white/5 p-2.5">
-                  <p className="font-display text-xl text-[#FFA116]">
+                <div
+                  key={l.label}
+                  className="flex flex-col items-center justify-center text-center rounded-xl bg-white/[0.02] border border-white/5 p-3"
+                  title={l.note ? `${l.note} (verified from logged-in LeetCode dashboard)` : undefined}
+                >
+                  <p className="font-display text-xl text-[#FFA116] whitespace-nowrap">
                     {typeof l.value === "number" && l.value > 0 ? (
                       <Counter value={l.value} suffix={l.suffix} />
                     ) : (
                       <span className="font-sans text-sm text-white/60">Unavailable</span>
                     )}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-white/65 font-condensed uppercase tracking-wider">{l.label}</p>
+                  <p className="mt-1 text-[11px] leading-tight text-white/65 font-condensed uppercase tracking-wider">{l.label}</p>
+                  {l.note && (
+                    <span className="mt-0.5 block font-mono text-[9px] leading-tight text-white/45">{l.note}</span>
+                  )}
                 </div>
               ))}
             </div>
@@ -311,13 +326,13 @@ export default function Achievements() {
                 <ExternalLink className="h-3 w-3" />
               </a>
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-3">
+            <div className="mt-4 grid grid-cols-3 gap-3 items-stretch">
               {liveGithub.map((g) => (
-                <div key={g.label} className="text-center rounded-xl bg-white/[0.02] border border-white/5 p-2.5">
-                  <p className="font-display text-xl text-ember-500">
+                <div key={g.label} className="flex flex-col items-center justify-center text-center rounded-xl bg-white/[0.02] border border-white/5 p-3">
+                  <p className="font-display text-xl text-ember-500 whitespace-nowrap">
                     <Counter value={g.value} suffix={g.suffix} />
                   </p>
-                  <p className="mt-0.5 text-[11px] text-white/65 font-condensed uppercase tracking-wider">{g.label}</p>
+                  <p className="mt-1 text-[11px] leading-tight text-white/65 font-condensed uppercase tracking-wider">{g.label}</p>
                 </div>
               ))}
             </div>

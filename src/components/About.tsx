@@ -1,6 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Section from "./Section";
-import { stats, interests, profile } from "@/lib/data";
+import { stats as defaultStats, interests, profile, asset } from "@/lib/data";
 import { useCounter, useFadeUp } from "@/hooks/use-scroll";
 
 function Stat({
@@ -40,6 +40,38 @@ function Stat({
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
   useFadeUp(ref);
+  const [liveStats, setLiveStats] = useState(defaultStats);
+
+  useEffect(() => {
+    let mounted = true;
+    const cacheWindow = Math.floor(Date.now() / (1000 * 60 * 15));
+    fetch(`${asset("data/sync-status.json")}?v=${cacheWindow}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((manifest) => {
+        if (!mounted || !manifest?.derivedStats) return;
+        const ds = manifest.derivedStats;
+        setLiveStats((prev) =>
+          prev.map((item) => {
+            if (item.label === "Certificates" && typeof ds.totalCertificates === "number" && ds.totalCertificates > 0) {
+              return { ...item, value: ds.totalCertificates };
+            }
+            if (item.label === "Cloud Badges" && typeof ds.cloudBadges === "number" && ds.cloudBadges > 0) {
+              return { ...item, value: ds.cloudBadges };
+            }
+            if (item.label === "Projects" && typeof ds.projectsCount === "number" && ds.projectsCount > 0) {
+              return { ...item, value: ds.projectsCount };
+            }
+            return item;
+          })
+        );
+      })
+      .catch(() => {
+        // Keep centralized fallback stats on network failure
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const onMove = (e: React.MouseEvent<HTMLElement>) => {
     const el = e.currentTarget;
@@ -57,14 +89,14 @@ export default function About() {
             About <span className="text-ember-500 text-glow">Me</span>
           </h2>
 
-          <div className="mt-5 space-y-3.5 text-sm sm:text-base leading-relaxed text-white/60">
+          <div className="mt-5 max-w-[65ch] space-y-4 text-sm sm:text-base leading-[1.7] text-white/65">
             {profile.description.map((p) => (
               <p key={p.slice(0, 20)} data-reveal>{p}</p>
             ))}
           </div>
 
           <div data-reveal className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-3.5 sm:grid-cols-4">
-            {stats.map((s) => (
+            {liveStats.map((s) => (
               <Stat key={s.label} {...s} onMove={onMove} />
             ))}
           </div>
