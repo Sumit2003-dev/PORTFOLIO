@@ -34,7 +34,7 @@ export default function Section({ id, word, children, inverted = false }: Sectio
   return (
     <section
       id={id}
-      className={`relative min-h-screen scroll-mt-20 overflow-hidden py-20 sm:py-28 lg:py-32 ${
+      className={`relative scroll-mt-20 overflow-hidden py-16 sm:py-20 lg:py-28 ${
         inverted ? "bg-[#0D1117]" : "bg-transparent"
       }`}
     >

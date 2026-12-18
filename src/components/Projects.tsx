@@ -157,7 +157,7 @@ export default function Projects() {
                     <h3 className="font-display text-lg uppercase leading-tight text-white sm:text-xl">
                       {p.title}
                     </h3>
-                    <p className="mt-1.5 max-w-xl text-xs text-white/55 sm:text-sm">{p.blurb}</p>
+                    <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-white/60 sm:text-sm">{p.blurb}</p>
 
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {p.tech.map((t) => (
@@ -171,7 +171,7 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 lg:flex-col">
+                  <div className="flex items-center gap-2 lg:flex-col lg:items-center lg:text-center">
                     <ArrowUpRight className="h-5 w-5 text-white/30 transition-all group-hover:translate-x-1 group-hover:text-ember-500" />
                     <span className="font-condensed text-[10px] uppercase tracking-[0.18em] text-white/40 group-hover:text-white/70">
                       Case Study
@@ -383,7 +383,7 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
               ))}
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-black/60 p-5 font-mono text-xs text-emerald-400 space-y-2">
+            <div className="rounded-2xl border border-white/10 bg-black/60 p-5 font-mono text-xs leading-relaxed text-emerald-400 space-y-2.5">
               <p className="text-white/40">// Key Implementation Highlights</p>
               {project.id === "beyondword-emotion-reader" ? (
                 <>
@@ -393,9 +393,9 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
                 </>
               ) : project.id === "flyrank-ml-internship" ? (
                 <>
-                  <p>• Core Evaluation Metric: Precision@50 ranking validation benchmark</p>
-                  <p>• Data Contracts: HuggingFace warehouse reproducible data pipelines</p>
-                  <p>• Internship Scope: Content opportunity ranking algorithms &amp; evaluation milestones (ML-01–ML-04)</p>
+                  <p>• Verified Completion: Jul 1 – Dec 1, 2026 (223.5 est. hours · 36 assignments · 2/2 capstones accepted)</p>
+                  <p>• Capstone: Google Search Ranking &amp; Discoverability + General AI Fluency Impact Project</p>
+                  <p>• Qualified Tracks: Machine Learning (10/5) &amp; AI Fluency (26/5) · 20 verified Anthropic Academy courses</p>
                 </>
               ) : project.id === "gyanverse-ai" ? (
                 <>

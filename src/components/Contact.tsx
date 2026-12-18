@@ -65,7 +65,7 @@ export default function Contact() {
             <br />
             <span className="text-ember-500 text-glow">something</span>
           </h2>
-          <p data-reveal className="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-white/60">
+          <p data-reveal className="mt-4 max-w-lg text-sm sm:text-base leading-[1.7] text-white/65">
             Have a project, a Machine Learning role, or an AI idea? I'm always excited to talk data science, RAG systems, and turning complex algorithms into products that feel alive.
           </p>
 

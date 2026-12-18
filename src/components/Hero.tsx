@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import { Github, Linkedin, Mail, Download, ArrowRight, Eye, ShieldCheck } from "lucide-react";
 import { SiLeetcode, SiGooglecloud } from "react-icons/si";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useMotionTemplate, useReducedMotion } from "framer-motion";
-import { profile } from "@/lib/data";
+import { profile, stats } from "@/lib/data";
 import { useMagnetic } from "@/hooks/use-interactions";
 import { scrollToId } from "@/hooks/use-lenis";
 
@@ -124,13 +124,13 @@ export default function Hero({ onOpenResume }: HeroProps) {
         PORTFOLIO
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 sm:gap-12 lg:gap-16 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pb-12 pt-24 sm:pb-16 sm:pt-28 lg:pb-16 lg:pt-30 lg:grid-cols-[1.2fr,0.8fr]">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 sm:gap-12 lg:gap-16 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 pb-12 pt-24 sm:pb-16 sm:pt-28 lg:pb-16 lg:pt-28 lg:grid-cols-[1.2fr,0.8fr]">
         {/* ===== Left: Copy ===== */}
         <div className="order-2 lg:order-1">
           <div data-reveal className="mb-4 flex items-center gap-3">
-            <span className="flex items-center gap-2 rounded-full border border-ember-500/30 bg-ember-500/10 px-3.5 py-1 text-xs font-condensed uppercase tracking-[0.22em] text-ember-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-ember-500 animate-pulse" />
-              Machine Learning Intern · FlyRank AI
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-ember-500/30 bg-ember-500/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-condensed uppercase leading-snug tracking-[0.14em] sm:tracking-[0.2em] text-ember-500">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ember-500 animate-pulse" />
+              <span>ML Engineering Intern · FlyRank AI (Jul–Dec 2026)</span>
             </span>
           </div>
 
@@ -167,7 +167,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
             </AnimatePresence>
           </div>
 
-          <p data-reveal className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-white/70">
+          <p data-reveal className="mt-4 max-w-[56ch] text-base sm:text-lg leading-[1.7] text-white/70">
             I'm a Data Scientist and AI/ML developer interested in building practical machine learning systems.
             I work with Python, predictive modelling, NLP and RAG, turning ideas and real-world problems into working applications.
           </p>
@@ -212,7 +212,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
               { icon: <Github className="h-4 w-4" />, href: "https://github.com/Sumit2003-dev", label: "GitHub" },
               { icon: <Linkedin className="h-4 w-4" />, href: "https://www.linkedin.com/in/sumit2003-dev/", label: "LinkedIn" },
               { icon: <SiLeetcode className="h-4 w-4" />, href: profile.leetcode, label: "LeetCode (@sumit2003dev)" },
-              { icon: <SiGooglecloud className="h-4 w-4" />, href: profile.googleSkills, label: "Google Skills (183 Badges · Diamond League)" },
+              { icon: <SiGooglecloud className="h-4 w-4" />, href: profile.googleSkills, label: `Google Skills (${stats.find((s) => s.label === "Cloud Badges")?.value ?? 198} Badges · Diamond League)` },
               { icon: <Mail className="h-4 w-4" />, href: `mailto:${profile.email}`, label: "Email" },
             ].map((s) => (
               <a

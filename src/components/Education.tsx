@@ -2,7 +2,7 @@ import { useRef } from "react";
 import Section from "./Section";
 import { education } from "@/lib/data";
 import { useFadeUp } from "@/hooks/use-scroll";
-import { GraduationCap, MapPin, Calendar, Award } from "lucide-react";
+import { GraduationCap, MapPin, Award } from "lucide-react";
 
 export default function Education() {
   const ref = useRef<HTMLDivElement>(null);
@@ -32,7 +32,7 @@ export default function Education() {
 
           {education.map((e) => (
             <div key={e.degree} data-reveal className="relative">
-              <span className="absolute -left-[50px] top-4 grid h-8 w-8 place-items-center rounded-full border border-ember-500/50 bg-[#071018] text-ember-400 shadow-glow sm:-left-[66px] transition-transform duration-300 hover:scale-110">
+              <span className="absolute -left-[49px] top-4 grid h-8 w-8 place-items-center rounded-full border border-ember-500/50 bg-[#071018] text-ember-400 shadow-glow sm:-left-[65px] transition-transform duration-300 hover:scale-110">
                 <GraduationCap className="h-4 w-4" />
               </span>
 
@@ -61,10 +61,9 @@ export default function Education() {
                   </span>
                 </div>
 
-                <div className="relative mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-white/60">
-                  <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-ember-500" /> {e.institution}, {e.location}</span>
-                  <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-ember-500" /> {e.duration}</span>
-                  <span className="flex items-center gap-1.5"><Award className="h-3.5 w-3.5 text-ember-500" /> {e.grade}</span>
+                <div className="relative mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs leading-relaxed text-white/60">
+                  <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 shrink-0 text-ember-500" /> {e.institution}, {e.location}</span>
+                  <span className="flex items-center gap-1.5"><Award className="h-3.5 w-3.5 shrink-0 text-ember-500" /> {e.grade}</span>
                 </div>
 
                 <div className="relative mt-4 flex flex-wrap gap-1.5">

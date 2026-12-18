@@ -2,7 +2,37 @@ import { useState, useRef, useEffect } from "react";
 import { Bot, X, Send, Sparkles, User, ArrowRight, RotateCcw, FileText, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { scrollToId } from "@/hooks/use-lenis";
-import { profile } from "@/lib/data";
+import { profile, asset, stats, achievements, leetcode, githubStats } from "@/lib/data";
+
+type LiveMetrics = {
+  cloudBadges: number;
+  arcadePoints: number;
+  leaguePosition: number;
+  totalCertificates: number;
+  leetcodeSolved: number;
+  leetcodeEasy: number;
+  leetcodeMedium: number;
+  leetcodeHard: number;
+  contestRating: number | null;
+  contestRatingPrivate: number | null;
+  githubRepos: number;
+  githubContributions: number;
+};
+
+const DEFAULT_LIVE_METRICS: LiveMetrics = {
+  cloudBadges: stats.find((s) => s.label === "Cloud Badges")?.value ?? 198,
+  arcadePoints: achievements.find((a) => a.label === "Arcade Points")?.value ?? 53995,
+  leaguePosition: achievements.find((a) => a.label === "Diamond League Rank")?.value ?? 18,
+  totalCertificates: stats.find((s) => s.label === "Certificates")?.value ?? 56,
+  leetcodeSolved: leetcode.find((l) => l.label === "Problems Solved")?.value ?? 405,
+  leetcodeEasy: 109,
+  leetcodeMedium: 218,
+  leetcodeHard: leetcode.find((l) => l.label === "Hard Solved")?.value ?? 78,
+  contestRating: null,
+  contestRatingPrivate: 1460,
+  githubRepos: githubStats.find((g) => g.label === "Public Repos")?.value ?? 14,
+  githubContributions: githubStats.find((g) => g.label === "Contributions")?.value ?? 120,
+};
 
 type Message = {
   id: string;
@@ -39,12 +69,17 @@ type KnowledgeEntry = {
   };
 };
 
+const matchesKeyword = (cleanText: string, kw: string): boolean => {
+  const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|\\s)${escaped}(?:\\s|$)`, "i").test(cleanText);
+};
+
 const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   // 1. GyanVerse RAG
   {
     keywords: ["rag", "gyanverse", "sentence transformer", "faiss", "chromadb", "vector", "capstone", "final year", "qna"],
     answer:
-      "**GyanVerse AI** is Sumit's final-year capstone project — an end-to-end Retrieval-Augmented Generation (RAG) system. It indexes academic course documents using Sentence Transformers, stores embeddings in FAISS/ChromaDB vector stores, and generates context-grounded multilingual answers with <1.2s latency using GPT-4o-mini in a Streamlit UI.",
+      "**GyanVerse AI** is Sumit's final-year capstone project — an end-to-end Retrieval-Augmented Generation (RAG) educational QnA assistant built in a 3-member team under faculty guidance. It indexes course PDFs and lecture notes using Sentence Transformers with FAISS/ChromaDB vector stores and generates context-grounded answers through a Streamlit UI.",
     action: { label: "View GyanVerse Case Study", href: "#projects", type: "scroll" },
   },
   // 2. FlyRank AI Internship
@@ -56,9 +91,9 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   // 3. Emotion Reader (BeyondWord)
   {
-    keywords: ["emotion", "reader", "beyondword", "sentiment", "pytorch", "vad", "multilingual", "fastapi"],
+    keywords: ["emotion", "reader", "beyondword", "sentiment", "pytorch", "transformers", "fastapi"],
     answer:
-      "**BeyondWord (Emotion Reader)** is a live multilingual emotion & sentiment recognition system built with PyTorch and FastAPI. It classifies text across six core emotions and scores psychometric VAD dimensions (Valence, Arousal, Dominance) with calibrated probability outputs across 100+ languages (English, Hindi, Hinglish, Spanish, French).",
+      "**BeyondWord (Emotion Reader)** is a PyTorch transformer emotion & sentiment recognition system served through an async FastAPI backend with a React frontend on Vercel. It classifies text across **8 discrete emotion classes** with calibrated probability distributions and confidence scoring.",
     action: { label: "Explore BeyondWord Project", href: "#projects", type: "scroll" },
   },
   // 4. RailSaarthi SIH
@@ -72,7 +107,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ["arcade", "cloud", "badge", "diamond", "rank", "streak", "points", "gcp", "vertex", "bigquery", "google journey"],
     answer:
-      "Sumit stands in the **Diamond League (Position #18)** with a **12-day streak** on Google Cloud Skills Boost (December 2026 snapshot; private dashboard metrics verified November 2026), having earned **197 skill badges** and accumulated **53,995 points** across Vertex AI, BigQuery ML, GKE, and Terraform. He also holds a Google Developer Program Premium membership.",
+      "Sumit stands in the **Diamond League (Position #18)** with a **12-day streak** on Google Cloud Skills Boost (December 2026 snapshot; streak/league rank verified November 2026), having earned **198 skill badges** and **53,995 points**, plus **882 lessons, 368 labs, 301 checks, 171 courses, 33 games, and 9 learning paths** (private dashboard verified Dec 18, 2026). He also holds a Google Developer Program Premium membership.",
     action: { label: "Explore Google Developer Journey", href: "#google-journey", type: "scroll" },
   },
   // 6. Student Performance / NextGrade
@@ -86,7 +121,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ["airline", "flight", "delay", "prediction", "regression", "roc-auc", "aviation", "classification"],
     answer:
-      "Sumit developed the **Airline Delay Prediction** pipeline on a 124K-row imbalanced flight dataset (34.4% delayed). He benchmarked Logistic Regression, Decision Trees, and Random Forest using F1-score and ROC-AUC, selecting Random Forest (ROC-AUC 0.67) with custom feature engineering on departure time windows.",
+      "Sumit developed the **Airline Delay Prediction** pipeline on a 124K-row imbalanced flight dataset (34.4% delayed). He benchmarked Logistic Regression, Decision Trees, and Random Forest using F1-score and ROC-AUC, with Random Forest achieving **ROC-AUC 0.70 (validation) / 0.67 (holdout)** using departure-hour feature engineering.",
     action: { label: "Explore Flight Delay Model", href: "#projects", type: "scroll" },
   },
   // 8. KarigarSetu / Hackathons
@@ -114,7 +149,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ["certificate", "certification", "credential", "google data analytics", "coursera", "nptel", "ibm", "anthropic", "deloitte", "tata"],
     answer:
-      "Sumit's **Certification Vault catalogs 56 verified credentials across courses, specializations, internship certificates, and industry job simulations** (with official Coursera, IBM Skills Network, FlyRank.ai, and NPTEL verified records, and all completion documentation on file):\n• **FlyRank.ai**: 5 verified ML & AI Fluency internship completion documents, recommendation letter, evaluation & progress ledger\n• **Google**: 5 verified Coursera course certificates including Google Advanced Data Analytics Capstone (100%), Foundations of Data Science, The Power of Statistics, and Data Storytelling\n• **Anthropic**: 20 Claude & Model Context Protocol (MCP) course completion certificates\n• **IBM**: 12 AI Analyst, Generative AI & Data Science credentials\n• **Microsoft / Coursera**: Azure ML Studio pipelines & Foundations of AI\n• **NPTEL / IIT Roorkee**: Data Analytics with Python (Elite Certificate)\n• **Tata, TCS & Deloitte**: Practical job simulations & GenAI essentials\n*(Note: Google Cloud achievements like Diamond League #18 and 197 skill badges are tracked separately in the Google Developer Journey dashboard).*",
+      "Sumit's **Certification Vault catalogs 56 verified credentials across courses, specializations, internship certificates, and industry job simulations** (with official Coursera, IBM Skills Network, FlyRank.ai, and NPTEL verified records, and all completion documentation on file):\n• **FlyRank.ai**: 5 verified ML & AI Fluency internship completion documents, recommendation letter, evaluation & progress ledger\n• **Google**: 5 verified Coursera course certificates including Google Advanced Data Analytics Capstone (100%), Foundations of Data Science, The Power of Statistics, and Data Storytelling\n• **Anthropic**: 20 Claude & Model Context Protocol (MCP) course completion certificates\n• **IBM**: 12 AI Analyst, Generative AI & Data Science credentials\n• **Microsoft / Coursera**: Azure ML Studio pipelines & Foundations of AI\n• **NPTEL / IIT Roorkee**: Data Analytics with Python (Elite Certificate)\n• **Tata, TCS & Deloitte**: Practical job simulations & GenAI essentials\n*(Note: Google Cloud achievements like Diamond League #18 and 198 skill badges are tracked separately in the Google Developer Journey dashboard).*",
     action: { label: "View Certification Vault", href: "#certificates", type: "scroll" },
   },
   // 12. Education & Academic Marks
@@ -128,14 +163,14 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ["leetcode", "coding", "dsa", "algorithms", "problem solving", "rating", "contest"],
     answer:
-      "Sumit is an active problem solver on **LeetCode** (@sumit2003dev):\n• **404 Problems Solved**: 109 Easy, 218 Medium, 77 Hard\n• Earned both **LeetCode 50-Day and 100-Day 2026 badges** with consistent practice in Python, Java, and MySQL.",
+      "Sumit is an active problem solver on **LeetCode** (@sumit2003dev):\n• **405 Problems Solved**: 109 Easy, 218 Medium, 78 Hard (88.85% acceptance, rank #332,009)\n• **Contest Rating**: 1,460 (2 contests attended; visible in private dashboard until 6 contests)\n• **Languages**: Python (268), Java (103), MySQL (24)\n• **Consistency**: 160 active days, 72-day max streak, 6 badges including **100 Days Badge 2026**.",
     action: { label: "Visit LeetCode Profile", href: profile.leetcode, type: "external" },
   },
   // 14. Resume / CV
   {
     keywords: ["resume", "cv", "download resume", "view resume", "profile document", "pdf"],
     answer:
-      "Sumit's verified resume is available for preview right inside this portfolio or as a direct PDF download. It highlights his FlyRank ML internship, GyanVerse RAG capstone, BeyondWord, 197 Google Cloud badges, and technical proficiencies.",
+      "Sumit's verified resume is available for preview right inside this portfolio or as a direct PDF download. It highlights his FlyRank ML internship, GyanVerse RAG capstone, BeyondWord, 198 Google Cloud badges, and technical proficiencies.",
     action: { label: "Open Resume Preview", type: "resume" },
   },
   // 15. Contact & Hiring
@@ -154,45 +189,26 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
 ];
 
-const SYSTEM_CONTEXT = `You are "Ask Sumit AI", the personal portfolio intelligence assistant for Sumit Kumar.
-Sumit Kumar is a final-year B.Tech CSE student (Artificial Intelligence & Data Science) at Shri Ramswaroop Memorial University (SRMU), graduating in 2027 with a CGPA of 7.98/10.
-He is currently a Machine Learning Intern at FlyRank AI, where he designs content-opportunity ranking models evaluated against Precision@50 and builds HuggingFace data contracts.
-Key projects:
-1. BeyondWord: AI Emotion Recognition from text evaluating 8 emotion classes with PyTorch & FastAPI.
-2. GyanVerse AI: Capstone RAG system using Sentence Transformers, FAISS/ChromaDB vector stores, Streamlit UI.
-3. Student Performance Prediction (NextGrade): Gradient Boosting analytics for 1,200 student records (R² 0.85) at nextgrade.netlify.app.
-4. Airline Delay Prediction: Scikit-learn Random Forest classification pipeline with ROC-AUC of 0.70 (val) / 0.67 (holdout).
-5. AI-Based Exam Proctoring Research: Co-authored research on ML & Computer Vision for exam integrity under Mrs. Anamika Sharma.
-Key achievements:
-- Diamond League (Position #18) on Google Cloud Skills Boost with 197 skill badges, 53,995 points, and 12-day streak (verified at https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9).
-- Credly verified badges profile: https://www.credly.com/users/sumitdev2003/badges
-- LeetCode profile (@sumit2003dev) with 404 problems solved (109 Easy, 218 Medium, 77 Hard): https://leetcode.com/u/sumit2003dev/
-- Google Developer Profile: https://g.dev/sumit2003dev
-- Google Data Analytics Professional Curriculum with 94.87% overall performance.
-- Active GDG Lucknow member and Google Developer Program premium member.
-Technical skills: Python (93%), Machine Learning (88%), Scikit-learn, RAG & GenAI (80%), FAISS, Pandas, NumPy, SQL, Streamlit, Flask, Java.
-Contact: sumit.ku5981@gmail.com, +91 8810845474, Lucknow, India.
-Always answer helpfully, concisely, and professionally. Highlight his projects, skills, and readiness for Data Science & AI engineering roles.`;
-
 function FormattedText({ text, isUser = false }: { text: string; isUser?: boolean }) {
   const lines = text.split("\n");
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5 break-words">
       {lines.map((line, lineIdx) => {
         if (!line.trim()) {
           return <div key={lineIdx} className="h-1" />;
         }
+        const isBullet = line.startsWith("• ") || line.startsWith("- ");
         const parts = line.split(/(\*\*.*?\*\*|\*.*?\*)/g);
         return (
-          <p key={lineIdx} className={line.startsWith("• ") || line.startsWith("- ") ? "pl-2" : ""}>
+          <p key={lineIdx} className={isBullet ? "pl-3.5 -indent-2 leading-relaxed" : "leading-relaxed"}>
             {parts.map((part, partIdx) => {
               if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
                 const boldContent = part.slice(2, -2);
                 return (
                   <strong
                     key={partIdx}
-                    className={isUser ? "font-bold text-black" : "font-semibold text-white"}
+                    className={isUser ? "font-bold text-[#140a02]" : "font-semibold text-white"}
                   >
                     {boldContent}
                   </strong>
@@ -203,7 +219,7 @@ function FormattedText({ text, isUser = false }: { text: string; isUser?: boolea
                 return (
                   <em
                     key={partIdx}
-                    className={isUser ? "italic text-black/90" : "italic text-white/95"}
+                    className={isUser ? "italic text-[#140a02]/85" : "italic text-white/90"}
                   >
                     {italicContent}
                   </em>
@@ -229,7 +245,42 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
     },
   ]);
   const [isTyping, setIsTyping] = useState(false);
+  const [liveMetrics, setLiveMetrics] = useState<LiveMetrics>(DEFAULT_LIVE_METRICS);
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const lastTopicRef = useRef<string | null>(null);
+  const fallbackTurnRef = useRef<number>(0);
+
+  // Hydrate latest automated sync metrics when assistant loads
+  useEffect(() => {
+    let mounted = true;
+    const cacheWindow = Math.floor(Date.now() / (1000 * 60 * 15));
+    fetch(`${asset("data/sync-status.json")}?v=${cacheWindow}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((manifest) => {
+        if (!mounted || !manifest?.derivedStats) return;
+        const ds = manifest.derivedStats;
+        setLiveMetrics((prev) => ({
+          cloudBadges: typeof ds.cloudBadges === "number" && ds.cloudBadges > 0 ? ds.cloudBadges : prev.cloudBadges,
+          arcadePoints: typeof ds.arcadePoints === "number" && ds.arcadePoints > 0 ? ds.arcadePoints : prev.arcadePoints,
+          leaguePosition: typeof ds.leaguePosition === "number" && ds.leaguePosition > 0 ? ds.leaguePosition : prev.leaguePosition,
+          totalCertificates: typeof ds.totalCertificates === "number" && ds.totalCertificates > 0 ? ds.totalCertificates : prev.totalCertificates,
+          leetcodeSolved: typeof ds.leetcodeSolved === "number" && ds.leetcodeSolved > 0 ? ds.leetcodeSolved : prev.leetcodeSolved,
+          leetcodeEasy: typeof ds.leetcodeEasy === "number" && ds.leetcodeEasy >= 0 ? ds.leetcodeEasy : prev.leetcodeEasy,
+          leetcodeMedium: typeof ds.leetcodeMedium === "number" && ds.leetcodeMedium >= 0 ? ds.leetcodeMedium : prev.leetcodeMedium,
+          leetcodeHard: typeof ds.leetcodeHard === "number" && ds.leetcodeHard >= 0 ? ds.leetcodeHard : prev.leetcodeHard,
+          contestRating: typeof ds.leetcodeContestRatingPublic === "number" ? ds.leetcodeContestRatingPublic : prev.contestRating,
+          contestRatingPrivate: typeof ds.leetcodeContestRatingPrivate === "number" ? ds.leetcodeContestRatingPrivate : prev.contestRatingPrivate,
+          githubRepos: typeof ds.githubRepos === "number" && ds.githubRepos > 0 ? ds.githubRepos : prev.githubRepos,
+          githubContributions: typeof ds.githubContributions === "number" && ds.githubContributions >= 0 ? ds.githubContributions : prev.githubContributions,
+        }));
+      })
+      .catch(() => {
+        // Retain centralized fallback metrics silently
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   // Clear any legacy client API keys from previous visits to guarantee zero key leakage
   useEffect(() => {
@@ -255,6 +306,8 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
   }, [open]);
 
   const clearChat = () => {
+    lastTopicRef.current = null;
+    fallbackTurnRef.current = 0;
     setMessages([
       {
         id: "welcome-reset",
@@ -266,87 +319,195 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
 
   const queryLocalKnowledge = (query: string): { text: string; action?: Message["action"] } => {
     const raw = query.trim().toLowerCase();
-    const clean = raw.replace(/[?!.,;:_]/g, " ").replace(/\s+/g, " ").trim();
-    const words = clean.split(" ");
+    const clean = raw.replace(/[?!.,;:_'"’]/g, " ").replace(/\s+/g, " ").trim();
+    const words = clean.split(" ").filter(Boolean);
+    const hasPhrase = (phrases: string[]) => phrases.some((p) => clean.includes(p));
+    const m = liveMetrics;
+    const lcRatingText =
+      m.contestRating !== null
+        ? `${m.contestRating.toLocaleString()}`
+        : m.contestRatingPrivate !== null
+        ? `${m.contestRatingPrivate.toLocaleString()} (private dashboard · 2 contests attended)`
+        : "Unavailable";
 
-    // 1. Natural Greetings Handler ("hey", "hello", "hi", "sup", "good morning", etc.)
-    const greetingWords = ["hey", "hello", "hi", "heyy", "heyya", "hola", "yo", "sup", "howdy", "greetings"];
-    const greetingPhrases = ["good morning", "good afternoon", "good evening", "hi there", "hello there", "whats up", "what's up", "how are you"];
-    
+    // 1. Permission / Opening a question ("may i ask you something", "can i ask a question", etc.)
     if (
-      greetingPhrases.some((phrase) => clean.includes(phrase)) ||
+      hasPhrase([
+        "may i ask",
+        "can i ask",
+        "could i ask",
+        "i have a question",
+        "have a question",
+        "got a question",
+        "quick question",
+        "ask you something",
+        "ask something",
+        "want to ask",
+        "wanna ask",
+        "one question",
+        "can you answer",
+      ])
+    ) {
+      lastTopicRef.current = "prompt";
+      return {
+        text: "Of course — go right ahead! I'm happy to help.\n\nAsk me anything about Sumit's **projects**, **FlyRank AI internship**, **skills**, **LeetCode stats**, **Google Cloud standing**, **certifications**, or **how to reach him**.",
+      };
+    }
+
+    // 2. Natural Greetings Handler ("hey", "hello", "hi", "sup", "good morning", etc.)
+    const greetingWords = ["hey", "hello", "hi", "heyy", "heyya", "hola", "yo", "sup", "howdy", "greetings", "namaste"];
+    const greetingPhrases = ["good morning", "good afternoon", "good evening", "hi there", "hello there", "whats up", "what is up"];
+    if (
+      hasPhrase(greetingPhrases) ||
       (words.length <= 3 && words.some((w) => greetingWords.includes(w)))
     ) {
+      lastTopicRef.current = "greeting";
       return {
-        text: "Hey there! 👋 I'm Sumit's AI Portfolio Assistant.\n\nI can walk you through his **GyanVerse RAG capstone**, his **FlyRank AI internship**, his **Google Cloud Diamond League standing (Position #18)**, or preview his **resume**. What would you like to know?",
+        text: "Hey there! Good to meet you. I'm Sumit's portfolio assistant.\n\nWhat are you curious about — his **projects**, **FlyRank AI internship**, **Google Cloud badges**, **LeetCode stats**, or his **resume**?",
         action: { label: "View Portfolio Projects", href: "#projects", type: "scroll" },
       };
     }
 
-    // 2. Help & Guidance Handler ("need help", "help", "guide me", "what can you do", etc.)
-    const helpKeywords = ["help", "need help", "guide", "what can you do", "options", "commands", "how to use", "how does this work", "assist"];
-    if (helpKeywords.some((hk) => clean.includes(hk))) {
+    // 3. Small talk ("how are you", "are you ai", "are you real", "who made you")
+    if (hasPhrase(["how are you", "how r u", "how is it going", "hows it going", "doing good"])) {
       return {
-        text: "I'd be glad to help! Here are a few great questions you can ask me:\n• **'Tell me about GyanVerse AI'** — his multilingual RAG system with Sentence Transformers\n• **'What did Sumit do at FlyRank AI?'** — ML ranking models & HuggingFace data contracts\n• **'What is his Google Cloud Diamond League standing?'** — Position #18 with 197 badges and 53,995 points\n• **'Can I see his resume?'** — opens the interactive PDF document\n• **'What are his main skills?'** — Python, Scikit-learn, SQL, and GenAI",
-        action: { label: "Open Resume Preview", type: "resume" },
+        text: "Doing great, thanks for asking! Ready to help you explore Sumit's work. What would you like to dive into?",
       };
     }
-
-    // 3. Who is Sumit / Identity / Introduction ("who is sumit", "tell me about yourself", "who are you")
-    if (
-      clean.includes("who is sumit") ||
-      clean.includes("who are you") ||
-      clean.includes("about sumit") ||
-      clean.includes("tell me about sumit") ||
-      clean.includes("introduce sumit") ||
-      (clean.includes("tell me about") && (clean.includes("yourself") || clean.includes("him")))
-    ) {
+    if (hasPhrase(["are you real", "are you human", "are you a bot", "are you ai", "who made you", "who built you", "who created you", "what are you"])) {
       return {
-        text: "Sumit Kumar is a final-year B.Tech Computer Science student specializing in **Artificial Intelligence & Data Science** at SRMU, and currently a **Machine Learning Intern at FlyRank AI**.\n\nHe specializes in building context-grounded RAG systems, predictive ML pipelines, and production data workflows, and stands in the **Diamond League (Position #18)** on Google Cloud Skills Boost.",
+        text: "I'm Sumit's built-in **portfolio assistant** — created to help visitors and recruiters quickly explore his verified projects, internship, skills, and achievements without digging through every section. Want a quick overview or his resume?",
         action: { label: "Read About Sumit", href: "#about", type: "scroll" },
       };
     }
 
-    // 4. Why Hire Sumit / Strengths
-    if (
-      clean.includes("why hire") ||
-      clean.includes("why should we hire") ||
-      clean.includes("strengths") ||
-      clean.includes("hire sumit") ||
-      clean.includes("value")
-    ) {
+    // 4. Short affirmations / conversational continuations ("yes", "sure", "ok", "tell me more", "what else")
+    const yesWords = ["yes", "yeah", "yep", "yup", "sure", "ok", "okay", "alright", "definitely", "please", "go ahead"];
+    const noWords = ["no", "nope", "nah", "nothing", "not now", "nevermind", "never mind"];
+    if (words.length <= 3 && words.some((w) => yesWords.includes(w))) {
+      if (lastTopicRef.current === "greeting" || lastTopicRef.current === "prompt" || !lastTopicRef.current) {
+        lastTopicRef.current = "projects";
+        return {
+          text: "Awesome! Here's a quick snapshot of Sumit's top work:\n• **BeyondWord** — PyTorch transformer classifying 8 emotion classes (FastAPI + React)\n• **FlyRank AI Internship** — Jul–Dec 2026 ML Engineering & AI Fluency (36 assignments, 2/2 capstones)\n• **GyanVerse AI** — RAG educational assistant using Sentence Transformers & FAISS/ChromaDB\n• **NextGrade** — Student performance prediction (R² 0.85) live at nextgrade.netlify.app\n\nWhich one should I tell you more about?",
+          action: { label: "Explore All Projects", href: "#projects", type: "scroll" },
+        };
+      }
       return {
-        text: "Here is why Sumit is a strong fit for AI & Data Science teams:\n1. **Proven ML Delivery**: Hands-on industry internship at FlyRank AI, optimizing models against Precision@50.\n2. **Applied GenAI**: Architected GyanVerse, an end-to-end RAG system with Sentence Transformers & FAISS.\n3. **Relentless Drive**: Diamond League standing (Position #18) on Google Cloud Skills Boost with 197 badges & a 12-day streak.\n4. **Production Stack**: Advanced Python (93%), Scikit-learn, SQL, Pandas, and versioned data contracts.",
-        action: { label: "Get in Touch / Hire", href: "#contact", type: "scroll" },
+        text: "Glad that helps! Feel free to ask about his **skills**, **certifications**, **LeetCode progress**, **education**, or **contact details**.",
+        action: { label: "Open Resume Preview", type: "resume" },
+      };
+    }
+    if (words.length <= 3 && (words.some((w) => noWords.includes(w)) || hasPhrase(["thats all", "that is all", "nothing else"]))) {
+      return {
+        text: "No problem at all! I'm right here if anything else comes up. Feel free to browse the portfolio or reach out to Sumit directly anytime.",
       };
     }
 
-    // 5. Gratitude & Pleasantries ("thanks", "thank you", "cool", "bye")
-    const thanksWords = ["thanks", "thank you", "thx", "awesome", "great", "cool", "perfect", "bye", "goodbye"];
-    if (words.some((w) => thanksWords.includes(w)) && clean.length < 25) {
+    // 5. Follow-ups ("what else", "tell me more", "anything else", "more info", "summary")
+    if (hasPhrase(["what else", "anything else", "tell me more", "more info", "more details", "another", "next", "give me a summary", "overview", "highlights"])) {
+      const next = lastTopicRef.current === "achievements" ? "skills" : lastTopicRef.current === "skills" ? "education" : "achievements";
+      lastTopicRef.current = next;
+      if (next === "achievements") {
+        return {
+          text: `Here's a quick snapshot of Sumit's live verified metrics:\n• **Google Cloud Skills Boost**: Diamond League (#${m.leaguePosition}), **${m.cloudBadges} badges**, **${m.arcadePoints.toLocaleString()} points**\n• **LeetCode**: **${m.leetcodeSolved} solved** (${m.leetcodeEasy} E / ${m.leetcodeMedium} M / ${m.leetcodeHard} H) · Rating: ${lcRatingText}\n• **GitHub**: **${m.githubRepos} public repos** · **${m.githubContributions} contributions**\n• **Certification Vault**: **${m.totalCertificates} verified credentials** (including 5 FlyRank.ai internship records)\n\nWant details on any specific area?`,
+          action: { label: "View Achievements", href: "#achievements", type: "scroll" },
+        };
+      }
+      if (next === "skills") {
+        return {
+          text: "Sumit's core stack:\n• **Languages**: Python (93%), SQL/MySQL (82%), Java (76%)\n• **ML & DL**: Scikit-learn (88%), PyTorch, Transformers, Ranking Models\n• **GenAI & RAG**: Sentence Transformers, FAISS, ChromaDB, Prompt Engineering\n• **Web & Data**: FastAPI, Flask, Streamlit, Pandas (90%), NumPy (88%), Git",
+          action: { label: "Explore Skills Section", href: "#skills", type: "scroll" },
+        };
+      }
       return {
-        text: "You're very welcome! Feel free to reach out directly to Sumit if you'd like to collaborate or discuss an AI / Data Science role.",
-        action: { label: "Go to Contact Section", href: "#contact", type: "scroll" },
+        text: "Sumit's academic background:\n• **B.Tech CSE (AI & Data Science)** — SRMU (2023–2027), **CGPA 7.98 / 10** (Sem VI SGPA 8.26)\n• **Class XII (CBSE, PCM)** — PM SHRI KV Aliganj, Lucknow — **87.4%**\n• **Class X (CBSE)** — Army Public School, Binnaguri — **75.4%**",
+        action: { label: "View Education", href: "#education", type: "scroll" },
       };
     }
 
-    // 6. Direct Resume Trigger
-    if (clean.includes("resume") || clean.includes("cv") || clean.includes("curriculum vitae") || clean.includes("biodata")) {
-      const match = KNOWLEDGE_BASE.find((k) => k.keywords.includes("resume"));
+    // 6. Help & Guidance Handler
+    const helpKeywords = ["help", "need help", "guide", "what can you do", "options", "commands", "how to use", "how does this work", "assist"];
+    if (hasPhrase(helpKeywords)) {
       return {
-        text: match?.answer || "Sumit's verified resume is available for preview right here or as a direct PDF download.",
+        text: `Here are great things you can ask me:\n• **'What projects has Sumit built?'** — overview of all 8 case studies\n• **'Tell me about his FlyRank AI internship'** — Jul–Dec 2026 ML & AI Fluency record\n• **'How is his Google Cloud standing?'** — Diamond League #${m.leaguePosition} (${m.cloudBadges} badges)\n• **'What are his LeetCode stats?'** — ${m.leetcodeSolved} solved, rating ${lcRatingText}\n• **'Can I see his resume?'** — opens the interactive PDF preview`,
         action: { label: "Open Resume Preview", type: "resume" },
       };
     }
 
-    // 7. Best Keyword Match Scoring across Knowledge Base
+    // 7. Who is Sumit / Identity / Introduction
+    if (
+      hasPhrase(["who is sumit", "who are you", "about sumit", "tell me about sumit", "introduce sumit", "introduce yourself", "about him"]) ||
+      (clean.includes("tell me about") && (clean.includes("yourself") || clean.includes("him")))
+    ) {
+      lastTopicRef.current = "about";
+      return {
+        text: `Sumit Kumar is a final-year B.Tech Computer Science student specializing in **AI & Data Science** at SRMU (CGPA 7.98/10), who completed a **Machine Learning Engineering Internship at FlyRank AI (Jul–Dec 2026)**.\n\nHe builds end-to-end ML pipelines, NLP classifiers, and RAG systems — standing in the **Diamond League (#${m.leaguePosition})** on Google Cloud Skills Boost with **${m.cloudBadges} badges** and **${m.leetcodeSolved} LeetCode problems solved**.`,
+        action: { label: "Read About Sumit", href: "#about", type: "scroll" },
+      };
+    }
+
+    // 8. General Projects / Work / Portfolio query
+    if (
+      hasPhrase(["all projects", "his projects", "what has he built", "what did he build", "show me his work", "his work", "case studies"]) ||
+      (words.length <= 2 && (matchesKeyword(clean, "projects") || matchesKeyword(clean, "project") || matchesKeyword(clean, "portfolio")))
+    ) {
+      lastTopicRef.current = "projects";
+      return {
+        text: "Sumit has **8 featured projects & case studies**:\n• **BeyondWord** — 8-class emotion classifier (PyTorch, FastAPI, React)\n• **FlyRank AI Internship** — ML ranking & AI Fluency (36 assignments, 2/2 capstones)\n• **GyanVerse AI** — RAG educational assistant (FAISS/ChromaDB, Sentence Transformers)\n• **RailSaarthi (SIH26028)** — Train ETA & delay root-cause prototype\n• **NextGrade** — Student performance predictor (R² 0.85, live on Netlify)\n• **Airline Delay Prediction** — Random Forest (ROC-AUC 0.70 val / 0.67 holdout)\n• **KarigarSetu** — Top 10 at VIVEKA 2k26\n• **AI Exam Proctoring** — Co-authored CV/ML research paper",
+        action: { label: "Browse Projects", href: "#projects", type: "scroll" },
+      };
+    }
+
+    // 9. Why Hire Sumit / Strengths / Availability
+    if (hasPhrase(["why hire", "why should we hire", "strengths", "hire sumit", "available", "availability", "open to work", "relocate", "remote", "location", "where is he from", "where does he live", "notice period"])) {
+      lastTopicRef.current = "contact";
+      return {
+        text: `Sumit is based in **Lucknow, India** and is open to **Full-Time, Internship, Remote, or Relocation** roles in Data Science, ML, and AI Engineering.\n\nHighlights:\n1. **Industry Experience**: Completed FlyRank AI ML Internship (Jul–Dec 2026) — 36 assignments, 2/2 capstones\n2. **Applied AI**: BeyondWord (PyTorch/FastAPI) & GyanVerse AI (RAG)\n3. **Consistency**: **${m.cloudBadges} Google Cloud badges** & **${m.leetcodeSolved} LeetCode solved**\n4. **Credentials**: **${m.totalCertificates} verified certificates** in the vault`,
+        action: { label: "Get in Touch / Hire", href: "#contact", type: "scroll" },
+      };
+    }
+
+    // 10. Direct social profile links (GitHub / LinkedIn)
+    if (matchesKeyword(clean, "github") && !matchesKeyword(clean, "resume")) {
+      lastTopicRef.current = "github";
+      return {
+        text: `Sumit's GitHub (**@Sumit2003-dev**) currently has **${m.githubRepos} public repositories** and **${m.githubContributions} contributions** across Python, TypeScript, and Jupyter Notebooks.`,
+        action: { label: "Visit GitHub Profile", href: "https://github.com/Sumit2003-dev", type: "external" },
+      };
+    }
+    if (matchesKeyword(clean, "linkedin")) {
+      return {
+        text: "You can connect with Sumit directly on **LinkedIn** at linkedin.com/in/sumit2003-dev/ for roles, collaborations, or project discussions.",
+        action: { label: "Open LinkedIn", href: "https://www.linkedin.com/in/sumit2003-dev/", type: "external" },
+      };
+    }
+
+    // 11. Gratitude & Pleasantries ("thanks", "thank you", "cool", "bye")
+    const thanksWords = ["thanks", "thank", "thx", "awesome", "great", "cool", "nice", "perfect", "bye", "goodbye", "appreciate"];
+    if (words.some((w) => thanksWords.includes(w)) && clean.length < 32) {
+      return {
+        text: "You're very welcome! Feel free to ask anything else or reach out directly to Sumit if you'd like to collaborate or discuss a role.",
+        action: { label: "Go to Contact Section", href: "#contact", type: "scroll" },
+      };
+    }
+
+    // 12. Direct Resume Trigger
+    if (["resume", "cv", "curriculum vitae", "biodata"].some((kw) => matchesKeyword(clean, kw))) {
+      lastTopicRef.current = "resume";
+      return {
+        text: `Sumit's resume is available to preview right here or download as a PDF. It covers his FlyRank AI ML internship (Jul–Dec 2026), GyanVerse RAG, BeyondWord, **${m.cloudBadges} Google Cloud badges**, and core engineering stack.`,
+        action: { label: "Open Resume Preview", type: "resume" },
+      };
+    }
+
+    // 13. Best Keyword Match Scoring across Knowledge Base (word-boundary safe + live numbers)
     let bestMatch: KnowledgeEntry | null = null;
     let highestScore = 0;
 
     for (const entry of KNOWLEDGE_BASE) {
       let score = 0;
       for (const kw of entry.keywords) {
-        if (clean.includes(kw)) {
+        if (matchesKeyword(clean, kw)) {
           score += kw.length > 5 ? 3 : 2;
         }
       }
@@ -357,24 +518,56 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
     }
 
     if (bestMatch && highestScore > 0) {
+      let answer = bestMatch.answer;
+      // Inject live synced metrics where relevant
+      if (bestMatch.keywords.includes("diamond")) {
+        lastTopicRef.current = "achievements";
+        answer = `Sumit stands in the **Diamond League (Position #${m.leaguePosition})** with a **12-day streak** on Google Cloud Skills Boost (streak/league rank verified Nov 2026), having earned **${m.cloudBadges} skill badges** and **${m.arcadePoints.toLocaleString()} points**, plus **882 lessons, 368 labs, 301 checks, 171 courses, 33 games, and 9 learning paths** (private dashboard verified Dec 18, 2026). He also holds a Google Developer Program Premium membership.`;
+      } else if (bestMatch.keywords.includes("leetcode")) {
+        lastTopicRef.current = "achievements";
+        answer = `Sumit is an active problem solver on **LeetCode** (@sumit2003dev):\n• **${m.leetcodeSolved} Problems Solved**: ${m.leetcodeEasy} Easy, ${m.leetcodeMedium} Medium, ${m.leetcodeHard} Hard (88.85% acceptance, rank #332,009)\n• **Contest Rating**: ${lcRatingText}\n• **Languages**: Python (268), Java (103), MySQL (24)\n• **Consistency**: 160 active days, 72-day max streak, 6 badges including **100 Days Badge 2026**.`;
+      } else if (bestMatch.keywords.includes("certificate")) {
+        lastTopicRef.current = "certificates";
+        answer = answer.replace("56 verified credentials", `${m.totalCertificates} verified credentials`).replace("198 skill badges", `${m.cloudBadges} skill badges`);
+      }
       return {
-        text: bestMatch.answer,
+        text: answer,
         action: bestMatch.action,
       };
     }
 
-    // 8. Helpful Conversational Fallback (Instead of repeating the same robotic paragraph)
-    return {
-      text: "I didn't quite catch that question, but I can answer almost anything about Sumit's engineering background!\n\nWould you like to know about his **RAG system (GyanVerse)**, his **FlyRank ML internship**, his **Google Cloud Diamond League standing**, or would you like to **view his resume**?",
-      action: { label: "Open Resume Preview", type: "resume" },
-    };
+    // 14. Friendly varied fallback (never robotic or repetitive)
+    const fallbacks = [
+      {
+        text: "Good question — I specialize in Sumit's portfolio, so I might not have the exact answer to that one. Want to ask about his **projects**, **FlyRank internship**, **skills**, **LeetCode stats**, or **certifications**?",
+        action: { label: "Explore Projects", href: "#projects", type: "scroll" as const },
+      },
+      {
+        text: "I don't have details on that specifically, though you can always message Sumit directly via email (**sumit.ku5981@gmail.com**). In the meantime, I can walk you through his **resume**, **Google Cloud badges**, or **ML case studies**!",
+        action: { label: "Go to Contact", href: "#contact", type: "scroll" as const },
+      },
+    ];
+    const picked = fallbacks[fallbackTurnRef.current % fallbacks.length];
+    fallbackTurnRef.current += 1;
+    return picked;
   };
 
-  const handleSend = async (textToSend?: string) => {
-    const query = textToSend || input;
-    if (!query.trim()) return;
+  const replyTimerRef = useRef<number | null>(null);
 
-    const userMsg: Message = { id: Date.now().toString(), sender: "user", text: query };
+  useEffect(() => {
+    return () => {
+      if (replyTimerRef.current !== null) {
+        window.clearTimeout(replyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleSend = async (textToSend?: string) => {
+    const query = (textToSend ?? input).trim();
+    if (!query || isTyping) return;
+
+    const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const userMsg: Message = { id: uid(), sender: "user", text: query };
     setMessages((prev) => [...prev, userMsg]);
     if (!textToSend) setInput("");
     setIsTyping(true);
@@ -396,7 +589,7 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
             setMessages((prev) => [
               ...prev,
               {
-                id: (Date.now() + 1).toString(),
+                id: uid(),
                 sender: "ai",
                 text: candidateText.trim(),
                 action: { label: "View Projects & Experience", href: "#projects", type: "scroll" },
@@ -412,19 +605,20 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
     }
 
     // Instant Grounded Portfolio Knowledge Engine (Zero client API key exposure)
-    setTimeout(() => {
+    replyTimerRef.current = window.setTimeout(() => {
       const result = queryLocalKnowledge(query);
       setMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: uid(),
           sender: "ai",
           text: result.text,
           action: result.action,
         },
       ]);
       setIsTyping(false);
-    }, 380);
+      replyTimerRef.current = null;
+    }, 320);
   };
 
   const handleActionClick = (action?: Message["action"]) => {
@@ -435,13 +629,13 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
       if (onOpenResume) {
         onOpenResume();
       } else {
-        window.open(profile.resume, "_blank");
+        window.open(profile.resume, "_blank", "noopener,noreferrer");
       }
       return;
     }
 
     if (action.type === "external" && action.href) {
-      window.open(action.href, "_blank");
+      window.open(action.href, "_blank", "noopener,noreferrer");
       return;
     }
 
@@ -455,15 +649,22 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
       {/* Floating Toggle Button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-6 right-6 z-[90] flex items-center gap-3 rounded-full border border-ember-500/50 bg-[#0d141e]/90 px-4 py-3 text-white shadow-glow backdrop-blur-xl transition-all hover:scale-105 hover:border-ember-500 hover:bg-ember-500 hover:text-black group"
-        aria-label="Ask Sumit AI Assistant"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[90] flex items-center gap-2.5 rounded-full border border-ember-500/50 bg-[#0d141e]/95 p-2.5 sm:px-4 sm:py-2.5 text-white shadow-glow backdrop-blur-xl transition-all hover:scale-105 hover:border-ember-500 hover:bg-ember-500 hover:text-black group"
+        aria-label={open ? "Close Ask Sumit AI Assistant" : "Ask Sumit AI Assistant"}
+        aria-expanded={open}
       >
-        <span className="relative grid h-8 w-8 place-items-center rounded-full bg-ember-500/20 text-ember-500 group-hover:text-black transition-colors">
-          <Bot className="h-5 w-5" />
-          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-ember-500 animate-ping" />
+        <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ember-500/20 text-ember-500 group-hover:bg-black/15 group-hover:text-black transition-colors">
+          {open ? (
+            <X className="h-4 w-4" />
+          ) : (
+            <>
+              <Bot className="h-5 w-5" />
+              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-ember-500 animate-ping" />
+            </>
+          )}
         </span>
-        <span className="hidden font-condensed text-sm font-semibold uppercase tracking-wider sm:inline">
-          Ask Sumit AI
+        <span className="hidden pr-1 font-condensed text-sm font-semibold uppercase tracking-wider sm:inline">
+          {open ? "Close AI" : "Ask Sumit AI"}
         </span>
       </button>
 
@@ -471,35 +672,40 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-20 sm:bottom-24 right-3 sm:right-6 z-[95] w-[calc(100vw-1.5rem)] sm:w-[440px] max-w-lg overflow-hidden rounded-3xl border border-white/15 bg-[#08131e]/95 shadow-2xl backdrop-blur-2xl flex flex-col"
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            role="dialog"
+            aria-label="Ask Sumit AI Assistant"
+            className="fixed bottom-[4.75rem] sm:bottom-[5.25rem] right-3 sm:right-6 z-[95] flex w-[calc(100vw-1.5rem)] sm:w-[420px] max-w-[440px] max-h-[calc(100dvh-6rem)] sm:max-h-[min(620px,calc(100dvh-7rem))] flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#08131e]/95 shadow-2xl backdrop-blur-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-3.5 sm:px-5">
-              <div className="flex items-center gap-2.5">
-                <span className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-xl bg-gradient-primary text-black">
-                  <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-3 sm:px-5 sm:py-3.5">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary text-black shadow-glow">
+                  <Sparkles className="h-4 w-4" />
                 </span>
-                <div>
-                  <h3 className="font-display text-base sm:text-lg uppercase text-white">Ask Sumit AI</h3>
-                  <p className="text-[10px] sm:text-[11px] text-ember-500 flex items-center gap-1">
-                    <span>
+                <div className="min-w-0">
+                  <h3 className="truncate font-display text-base sm:text-lg uppercase leading-none tracking-wide text-white">
+                    Ask Sumit AI
+                  </h3>
+                  <p className="mt-1 flex items-center gap-1.5 text-[10.5px] leading-none text-ember-400">
+                    <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="truncate">
                       {import.meta.env.VITE_AI_PROXY_URL ? "Secure AI Proxy Mode" : "Smart Semantic Engine"}
                     </span>
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1">
+              <div className="flex shrink-0 items-center gap-2">
                 {/* Clear Chat */}
                 <button
                   onClick={clearChat}
                   title="Clear conversation"
                   aria-label="Clear conversation"
-                  className="grid h-8 w-8 place-items-center rounded-full bg-white/5 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                  className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/5 text-white/65 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -508,7 +714,7 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close assistant"
-                  className="grid h-8 w-8 place-items-center rounded-full bg-white/5 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                  className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/5 text-white/65 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -516,35 +722,37 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
             </div>
 
             {/* Chat History */}
-            <div className="h-72 sm:h-80 max-h-[52vh] overflow-y-auto p-4 space-y-3.5 scrollbar-thin">
+            <div className="flex-1 min-h-[220px] sm:min-h-[280px] overflow-y-auto px-4 py-4 space-y-4">
               {messages.map((m) => (
                 <div
                   key={m.id}
                   className={`flex items-start gap-2.5 ${m.sender === "user" ? "flex-row-reverse" : ""}`}
                 >
                   <span
-                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${
-                      m.sender === "user" ? "bg-white/20 text-white" : "bg-ember-500/20 text-ember-500"
+                    className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-xs font-semibold ${
+                      m.sender === "user"
+                        ? "border-white/20 bg-white/15 text-white"
+                        : "border-ember-500/30 bg-ember-500/15 text-ember-400"
                     }`}
                   >
                     {m.sender === "user" ? <User className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
                   </span>
                   <div
-                    className={`max-w-[85%] rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed ${
+                    className={`min-w-0 max-w-[84%] rounded-2xl px-3.5 py-2.5 text-[12.5px] sm:text-[13px] ${
                       m.sender === "user"
-                        ? "bg-ember-500 text-[#1a0e04] font-medium"
-                        : "glass text-white/90 border border-white/10"
+                        ? "rounded-tr-sm bg-ember-500 text-[#1a0e04] font-medium shadow-sm"
+                        : "rounded-tl-sm border border-white/10 bg-white/[0.04] text-white/90"
                     }`}
                   >
                     <FormattedText text={m.text} isUser={m.sender === "user"} />
                     {m.action && (
                       <button
                         onClick={() => handleActionClick(m.action)}
-                        className="mt-3 flex items-center gap-1.5 font-condensed text-xs uppercase tracking-wider text-ember-400 hover:text-ember-300 font-semibold transition-colors bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-ember-500/20"
+                        className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-ember-500/30 bg-ember-500/10 px-3 py-1.5 font-condensed text-[11px] font-semibold uppercase tracking-wider text-ember-400 transition-colors hover:border-ember-500/60 hover:bg-ember-500/20 hover:text-white"
                       >
-                        {m.action.type === "resume" && <FileText className="h-3.5 w-3.5 text-ember-400" />}
-                        {m.action.type === "external" && <ExternalLink className="h-3.5 w-3.5 text-ember-400" />}
-                        {m.action.type === "scroll" && <ArrowRight className="h-3.5 w-3.5 text-ember-400" />}
+                        {m.action.type === "resume" && <FileText className="h-3.5 w-3.5 shrink-0" />}
+                        {m.action.type === "external" && <ExternalLink className="h-3.5 w-3.5 shrink-0" />}
+                        {m.action.type === "scroll" && <ArrowRight className="h-3.5 w-3.5 shrink-0" />}
                         <span>{m.action.label}</span>
                       </button>
                     )}
@@ -553,25 +761,25 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
               ))}
 
               {isTyping && (
-                <div className="flex items-center gap-2 text-xs text-white/50 pl-2">
+                <div className="flex items-center gap-2 pl-9 text-xs text-white/55">
                   <Bot className="h-3.5 w-3.5 text-ember-500 animate-spin" />
-                  <span>Synthesizing portfolio intelligence...</span>
+                  <span>Thinking...</span>
                 </div>
               )}
               <div ref={chatEndRef} />
             </div>
 
             {/* Suggestion Chips */}
-            <div className="border-t border-white/5 p-3 bg-white/[0.01]">
-              <p className="mb-2 text-[10px] font-condensed uppercase tracking-wider text-white/40">
+            <div className="shrink-0 border-t border-white/5 bg-white/[0.015] px-4 py-2.5">
+              <p className="mb-1.5 text-[9.5px] font-condensed uppercase tracking-[0.2em] text-white/45">
                 Suggested Queries
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {SUGGESTIONS.map((s) => (
                   <button
                     key={s}
                     onClick={() => handleSend(s)}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-white/70 transition-colors hover:border-ember-500/40 hover:text-ember-400"
+                    className="shrink-0 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-white/70 transition-colors hover:border-ember-500/45 hover:bg-ember-500/10 hover:text-ember-400"
                   >
                     {s}
                   </button>
@@ -585,18 +793,19 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
                 e.preventDefault();
                 handleSend();
               }}
-              className="flex items-center gap-2 border-t border-white/10 p-3 bg-white/[0.02]"
+              className="flex shrink-0 items-center gap-2 border-t border-white/10 bg-white/[0.02] px-3.5 py-3"
             >
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about projects, ML internship, Cloud Diamond League..."
-                className="w-full rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-white placeholder-white/40 outline-none focus:border-ember-500 transition-colors"
+                placeholder="Ask about projects, internship, skills..."
+                className="h-10 w-full min-w-0 rounded-full border border-white/10 bg-white/[0.04] px-4 text-[13px] text-white placeholder-white/40 outline-none transition-colors focus:border-ember-500/70"
               />
               <button
                 type="submit"
+                disabled={!input.trim() || isTyping}
                 aria-label="Send message"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ember-500 text-black transition-transform hover:scale-105 shadow-glow"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ember-500 text-black shadow-glow transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
               >
                 <Send className="h-4 w-4" />
               </button>

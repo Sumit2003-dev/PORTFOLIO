@@ -82,7 +82,7 @@ export default function Skills() {
           </div>
 
           {/* View Toggle */}
-          <div data-reveal className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] p-1">
+          <div data-reveal className="inline-flex self-start sm:self-auto items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] p-1">
             <button
               onClick={() => setViewMode("tree")}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
@@ -146,13 +146,13 @@ export default function Skills() {
                   <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
                     {tree.items.map((item) => (
                       <div key={item.name} className="group">
-                        <div className="mb-1 flex items-center justify-between text-xs sm:text-sm">
-                          <span className="flex items-center gap-1.5 text-white/80">
-                            <span className="text-sm">{iconMap[item.name] ?? <Terminal className="h-3.5 w-3.5 text-ember-500" />}</span>
-                            {item.name}
-                            <span className="hidden text-[11px] text-white/30 sm:inline">· {item.tag}</span>
+                        <div className="mb-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                          <span className="flex min-w-0 items-center gap-1.5 text-white/80">
+                            <span className="shrink-0 text-sm">{iconMap[item.name] ?? <Terminal className="h-3.5 w-3.5 text-ember-500" />}</span>
+                            <span className="truncate">{item.name}</span>
+                            <span className="hidden shrink-0 text-[11px] text-white/35 sm:inline">· {item.tag}</span>
                           </span>
-                          <span className="font-display text-xs text-ember-500">{item.level}%</span>
+                          <span className="shrink-0 font-display text-xs text-ember-500 tabular-nums">{item.level}%</span>
                         </div>
                         <div className="h-1 overflow-hidden rounded-full bg-white/5">
                           <div
