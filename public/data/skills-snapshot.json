@@ -1,12 +1,12 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-18T14:30:01.528146+00:00",
+  "syncedAt": "2026-12-18T18:08:57.076211+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
-    "name": "Sumit Bharti",
+    "name": "Sumit Kumar Bharti",
     "league": "Diamond League",
-    "points": 53995,
-    "totalBadges": 197,
+    "points": 54277,
+    "totalBadges": 198,
     "provenance": "Direct server-side sync from public profile HTML",
     "privateDashboard": {
       "streakDays": 12,
@@ -16,6 +16,21 @@
     }
   },
   "badges": [
+    {
+      "id": "gcp-30436156",
+      "title": "Hill Climb Generative and Agentic Systems",
+      "category": "Generative AI",
+      "earnedDate": "Dec 18, 2026",
+      "description": "In this course, you'll learn how to transition from anecdotal testing to a measurement-driven hill climbing process for generative and agentic systems. You'll explore how to balance output quality, latency, and operational cost by anchoring every change in baselines and evaluation rubrics.   \n\nUsing the hill climbing toolbox, you'll diagnose failures across models, prompts, tools, frameworks, and agent architectures. You'll analyze execution trajectories to identify root causes, design predictable tools using D.U.M.B. principles, and optimize retrieval-augmented generation (RAG) pipelines. When individual component tuning reaches diminishing returns, you'll learn how to restructure system architectures, using patterns like supervisor-worker, parallelization, and human-in-the-loop controls, to overcome performance plateaus. \n\nFinally, you'll explore how to automate the optimization loop to accelerate agent reliability while maintaining complete auditability and control in enterprise pro…",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/DHtLGjjXtneDwcpqEHgyzPZo1FF7KS5Px9H76n7whAk%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30436156"
+    },
     {
       "id": "gcp-30413261",
       "title": "'Tis the Season",
