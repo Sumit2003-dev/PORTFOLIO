@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "syncedAt": "2026-12-18T18:19:36.004390+00:00",
+  "provenance": "Automated scan of public/uploads/ verified against src/lib/certificatesData.ts",
+  "totalCertificates": 56,
+  "pdfBacked": 52,
+  "imageBacked": 4,
+  "verifiedLinks": 20,
+  "providerCounts": {
+    "anthropic": 20,
+    "google": 5,
+    "ibm": 12,
+    "microsoft": 2,
+    "nptel": 1,
+    "others": 13,
+    "tata-tcs": 3
+  },
+  "newlyRegistered": [],
+  "skippedDuplicates": [],
+  "warnings": []
+}

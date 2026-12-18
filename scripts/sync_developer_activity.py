@@ -20,6 +20,29 @@ GITHUB_USER = "Sumit2003-dev"
 LEETCODE_USER = "sumit2003dev"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
+# Private dashboard verified baseline (not exposed publicly while < 6 contests attended)
+LEETCODE_PRIVATE_DASHBOARD = {
+    "contestRating": 1460,
+    "contestsAttended": 2,
+    "acceptanceRate": 88.85,
+    "beats": {
+        "easy": 91.08,
+        "medium": 94.48,
+        "hard": 95.5,
+    },
+    "totalActiveDays": 160,
+    "maxStreak": 72,
+    "badgesCount": 6,
+    "mostRecentBadge": "100 Days Badge 2026",
+    "languages": {
+        "Python": 268,
+        "Java": 103,
+        "MySQL": 24,
+    },
+    "lastManualVerification": "December 18, 2026",
+    "provenance": "Manually verified logged-in LeetCode dashboard (contest rating hidden publicly until 6 contests attended)",
+}
+
 LANGUAGE_COLORS = {
     "TypeScript": "#3178C6",
     "Python": "#3572A5",
@@ -235,6 +258,9 @@ def sync_leetcode(username: str = LEETCODE_USER) -> dict:
             "Content-Type": "application/json",
             "Referer": f"https://leetcode.com/u/{username}/"
         }
+        lc_session = os.environ.get("LEETCODE_SESSION", "").strip()
+        if lc_session:
+            headers["Cookie"] = f"LEETCODE_SESSION={lc_session}"
         resp = fetch_json(url, headers=headers, data=payload, retries=2, timeout=12)
         if resp and resp.get("data", {}).get("matchedUser"):
             lc_data = resp["data"]
@@ -581,7 +607,8 @@ def main():
             "status": leetcode_status,
             "syncedAt": leetcode_synced_at,
             "provider": leetcode_provider,
-            "provenance": leetcode_provenance
+            "provenance": leetcode_provenance,
+            "privateDashboard": LEETCODE_PRIVATE_DASHBOARD,
         },
         "provenance": {
             "github": github_provenance,
@@ -614,6 +641,7 @@ def main():
         "contestRating": leetcode_data.get("contestRating"),
         "contestGlobalRank": leetcode_data.get("contestGlobalRank"),
         "submissionsTotal": leetcode_data.get("submissionsTotal"),
+        "privateDashboard": LEETCODE_PRIVATE_DASHBOARD,
         "activityCalendar": leetcode_data.get("activityCalendar")
     }
     temp_lc = lc_path + ".tmp"

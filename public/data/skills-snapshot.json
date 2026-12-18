@@ -12,6 +12,15 @@
       "streakDays": 12,
       "leaguePosition": 18,
       "lastManualVerification": "November 2026",
+      "progress": {
+        "lessons": 882,
+        "checks": 301,
+        "labs": 368,
+        "courses": 171,
+        "paths": 9,
+        "games": 33
+      },
+      "progressLastVerified": "December 18, 2026",
       "provenance": "Manually verified private dashboard session (not exposed in public profile HTML)"
     }
   },

@@ -1,0 +1,121 @@
+name: Daily Automated Portfolio Sync
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Daily at 03:00 UTC (08:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "portfolio-auto-sync"
+  cancel-in-progress: false
+
+jobs:
+  sync-verify-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python Dependencies
+        run: pip install beautifulsoup4 pypdf pypdfium2 pillow
+
+      - name: Install Node Dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Auto-Discover & Register New Certificates
+        run: python scripts/sync_certificates.py --build-step
+
+      - name: Sync Google Cloud Skills Boost Profile
+        env:
+          GOOGLE_SKILLS_COOKIE: ${{ secrets.GOOGLE_SKILLS_COOKIE }}
+        run: python scripts/sync_skills_profile.py --build-step
+
+      - name: Sync GitHub & LeetCode Developer Activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+        run: python scripts/sync_developer_activity.py --build-step
+
+      - name: Generate Sync Status Manifest & Derived Counters
+        run: python scripts/generate_sync_status.py --update-data-ts
+
+      - name: Run Python Regression Test Suites
+        run: python -m unittest discover -s scripts -p "test_*_sync.py"
+
+      - name: Validate Certificate Vault Integrity
+        run: node scripts/validate_vault.cjs
+
+      - name: Run ESLint Check
+        run: npm run lint
+
+      - name: Run TypeScript Check
+        run: npx tsc -b
+
+      - name: Build Production Bundle
+        run: npm run build
+
+      - name: Create 404 Fallback for Single-Page Routing
+        run: cp dist/index.html dist/404.html
+
+      - name: Check for Meaningful Data Changes
+        id: diff
+        run: |
+          if python scripts/check_sync_diff.py public/data src/lib/googleSkillsBadges.json src/lib/googleDeveloperData.ts src/lib/certificatesData.ts src/lib/data.ts public/uploads/previews public/uploads/thumbs; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No meaningful data changes detected; skipping commit and redeploy."
+          fi
+
+      - name: Commit and Push Verified Snapshots
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data src/lib/googleSkillsBadges.json src/lib/googleDeveloperData.ts src/lib/certificatesData.ts src/lib/data.ts public/uploads/previews public/uploads/thumbs
+          git diff --cached --check
+          git commit -m "chore(data): daily automated portfolio sync [skip ci]"
+          git push origin main
+
+      - name: Setup Pages
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/configure-pages@v4
+
+      - name: Upload Pages Artifact
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./dist"
+
+      - name: Deploy Updated Build to GitHub Pages
+        id: deployment
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
+
+      - name: Trigger Vercel Deploy Hook (if configured)
+        if: steps.diff.outputs.changed == 'true' && env.VERCEL_DEPLOY_HOOK_URL != ''
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL" > /dev/null
+          echo "Triggered Vercel deployment hook successfully."

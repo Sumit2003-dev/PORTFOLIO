@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-18T18:19:36.171786+00:00",
+  "lastSuccessfulSync": "2026-12-18T18:19:36.004390+00:00",
+  "overallStatus": "healthy",
+  "staleThresholdHours": 36,
+  "schedule": "Daily at 03:00 UTC (GitHub Actions)",
+  "derivedStats": {
+    "totalCertificates": 56,
+    "cloudBadges": 197,
+    "arcadePoints": 53995,
+    "leaguePosition": 18,
+    "leetcodeSolved": 405,
+    "leetcodeEasy": 109,
+    "leetcodeMedium": 218,
+    "leetcodeHard": 78,
+    "leetcodeContestRatingPublic": null,
+    "leetcodeContestRatingPrivate": 1460,
+    "githubRepos": 14,
+    "githubContributions": 120,
+    "projectsCount": null
+  },
+  "sources": [
+    {
+      "id": "github",
+      "label": "GitHub Activity",
+      "status": "synced",
+      "freshness": "fresh",
+      "syncedAt": "2026-12-18T18:14:41.826461+00:00",
+      "ageHours": 0.1,
+      "provenance": "Official GitHub REST API v3 & jogruber contribution transcript",
+      "warning": null,
+      "privateDashboardNote": null,
+      "metrics": {
+        "publicRepos": 14,
+        "contributions": 120,
+        "followers": 1
+      }
+    },
+    {
+      "id": "leetcode",
+      "label": "LeetCode Activity",
+      "status": "synced",
+      "freshness": "fresh",
+      "syncedAt": "2026-12-18T18:14:41.826461+00:00",
+      "ageHours": 0.1,
+      "provenance": "Official LeetCode GraphQL public profile endpoint",
+      "warning": null,
+      "privateDashboardNote": "Contest rating 1460 (2 contests attended) verified from private dashboard (December 18, 2026); hidden publicly until 6 contests.",
+      "metrics": {
+        "totalSolved": 405,
+        "easySolved": 109,
+        "mediumSolved": 218,
+        "hardSolved": 78,
+        "ranking": 332009,
+        "submissionsTotal": 410,
+        "contestRatingPublic": null,
+        "contestRatingPrivate": 1460
+      }
+    },
+    {
+      "id": "googleSkills",
+      "label": "Google Skills & Cloud",
+      "status": "synced",
+      "freshness": "fresh",
+      "syncedAt": "2026-12-18T14:30:01.528146+00:00",
+      "ageHours": 3.8,
+      "provenance": "Direct server-side sync from public profile HTML",
+      "warning": null,
+      "privateDashboardNote": "Streak (12d) & league rank (#18) verified November 2026; learning progress verified December 18, 2026.",
+      "metrics": {
+        "totalBadges": 197,
+        "points": 53995,
+        "league": "Diamond League",
+        "leaguePosition": 18,
+        "streakDays": 12,
+        "lessons": 882,
+        "labs": 368,
+        "checks": 301,
+        "courses": 171,
+        "games": 33,
+        "paths": 9
+      }
+    },
+    {
+      "id": "certificates",
+      "label": "Certificate Vault",
+      "status": "synced",
+      "freshness": "fresh",
+      "syncedAt": "2026-12-18T18:19:36.004390+00:00",
+      "ageHours": 0.0,
+      "provenance": "Automated scan of public/uploads/ verified against src/lib/certificatesData.ts",
+      "warning": null,
+      "privateDashboardNote": null,
+      "metrics": {
+        "totalCertificates": 56,
+        "pdfBacked": 52,
+        "imageBacked": 4,
+        "verifiedLinks": 20
+      }
+    }
+  ]
+}

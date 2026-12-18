@@ -24,6 +24,15 @@ PRIVATE_DASHBOARD = {
     "streakDays": 12,
     "leaguePosition": 18,
     "lastManualVerification": "November 2026",
+    "progress": {
+        "lessons": 882,
+        "checks": 301,
+        "labs": 368,
+        "courses": 171,
+        "paths": 9,
+        "games": 33,
+    },
+    "progressLastVerified": "December 18, 2026",
     "provenance": "Manually verified private dashboard session (not exposed in public profile HTML)"
 }
 
@@ -61,6 +70,9 @@ def determine_category(title: str, desc: str) -> tuple[str, list[str], str]:
 
 def fetch_html(url: str, retries: int = 3, timeout: int = 15) -> str:
     headers = {"User-Agent": USER_AGENT}
+    skills_cookie = os.environ.get("GOOGLE_SKILLS_COOKIE", "").strip()
+    if skills_cookie:
+        headers["Cookie"] = skills_cookie
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, headers=headers)
