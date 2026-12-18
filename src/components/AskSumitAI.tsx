@@ -51,7 +51,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ["flyrank", "internship", "ranking", "p@50", "precision@50", "contract", "huggingface", "work experience", "lora", "rlhf"],
     answer:
-      "Sumit completed an intensive **Machine Learning Engineering Internship at FlyRank AI**. He designed automated content-opportunity scoring frameworks framed as ML ranking problems, benchmarked models against **Precision@50**, and created reproducible, versioned data contracts against FlyRank's HuggingFace warehouse.",
+      "Sumit completed the **Machine Learning Engineering Internship at FlyRank AI** (July 1 – December 1, 2026), qualifying in both **Machine Learning** and **AI Fluency** tracks with **36 completed practical assignments**, **2 accepted capstones**, and **20 verified Anthropic Academy courses** (including recommendation letter and completion certificates on file). He built content-opportunity scoring models evaluated against **Precision@50** and reproducible HuggingFace data contracts.",
     action: { label: "View FlyRank Project Details", href: "#projects", type: "scroll" },
   },
   // 3. Emotion Reader (BeyondWord)
@@ -72,7 +72,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ["arcade", "cloud", "badge", "diamond", "rank", "streak", "points", "gcp", "vertex", "bigquery", "google journey"],
     answer:
-      "Sumit stands in the **Diamond League (Position #18)** with a **12-day streak** on Google Cloud Skills Boost (November 2026 snapshot), having earned **187 skill badges** and accumulated **48,322 points** across Vertex AI, BigQuery ML, GKE, and Terraform. He also holds a Google Developer Program Premium membership.",
+      "Sumit stands in the **Diamond League (Position #18)** with a **12-day streak** on Google Cloud Skills Boost (December 2026 snapshot; private dashboard metrics verified November 2026), having earned **197 skill badges** and accumulated **53,995 points** across Vertex AI, BigQuery ML, GKE, and Terraform. He also holds a Google Developer Program Premium membership.",
     action: { label: "Explore Google Developer Journey", href: "#google-journey", type: "scroll" },
   },
   // 6. Student Performance / NextGrade
@@ -114,7 +114,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ["certificate", "certification", "credential", "google data analytics", "coursera", "nptel", "ibm", "anthropic", "deloitte", "tata"],
     answer:
-      "Sumit's **Certification Vault catalogs 51 verified credentials across courses, specializations, and industry job simulations** (with official Coursera, IBM Skills Network, and NPTEL verified certificates, and all completion documentation on file):\n• **Google**: 5 verified Coursera course certificates including Google Advanced Data Analytics Capstone (100%), Foundations of Data Science, The Power of Statistics, and Data Storytelling\n• **Anthropic**: 20 Claude & Model Context Protocol (MCP) course completion certificates\n• **IBM**: 12 AI Analyst, Generative AI & Data Science credentials\n• **Microsoft / Coursera**: Azure ML Studio pipelines & Foundations of AI\n• **NPTEL / IIT Roorkee**: Data Analytics with Python (Elite Certificate)\n• **Tata, TCS & Deloitte**: Practical job simulations & GenAI essentials\n*(Note: Google Cloud achievements like Diamond League #18 and 188 skill badges are tracked separately in the Google Developer Journey dashboard).* ",
+      "Sumit's **Certification Vault catalogs 56 verified credentials across courses, specializations, internship certificates, and industry job simulations** (with official Coursera, IBM Skills Network, FlyRank.ai, and NPTEL verified records, and all completion documentation on file):\n• **FlyRank.ai**: 5 verified ML & AI Fluency internship completion documents, recommendation letter, evaluation & progress ledger\n• **Google**: 5 verified Coursera course certificates including Google Advanced Data Analytics Capstone (100%), Foundations of Data Science, The Power of Statistics, and Data Storytelling\n• **Anthropic**: 20 Claude & Model Context Protocol (MCP) course completion certificates\n• **IBM**: 12 AI Analyst, Generative AI & Data Science credentials\n• **Microsoft / Coursera**: Azure ML Studio pipelines & Foundations of AI\n• **NPTEL / IIT Roorkee**: Data Analytics with Python (Elite Certificate)\n• **Tata, TCS & Deloitte**: Practical job simulations & GenAI essentials\n*(Note: Google Cloud achievements like Diamond League #18 and 197 skill badges are tracked separately in the Google Developer Journey dashboard).*",
     action: { label: "View Certification Vault", href: "#certificates", type: "scroll" },
   },
   // 12. Education & Academic Marks
@@ -128,14 +128,14 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ["leetcode", "coding", "dsa", "algorithms", "problem solving", "rating", "contest"],
     answer:
-      "Sumit is an active problem solver on **LeetCode** (@sumit2003dev):\n• **372 Problems Solved**: 103 Easy, 201 Medium, 68 Hard\n• Earned both **LeetCode 50-Day and 100-Day 2026 badges** with consistent practice in Python, Java, and MySQL.",
+      "Sumit is an active problem solver on **LeetCode** (@sumit2003dev):\n• **404 Problems Solved**: 109 Easy, 218 Medium, 77 Hard\n• Earned both **LeetCode 50-Day and 100-Day 2026 badges** with consistent practice in Python, Java, and MySQL.",
     action: { label: "Visit LeetCode Profile", href: profile.leetcode, type: "external" },
   },
   // 14. Resume / CV
   {
     keywords: ["resume", "cv", "download resume", "view resume", "profile document", "pdf"],
     answer:
-      "Sumit's verified resume is available for preview right inside this portfolio or as a direct PDF download. It highlights his FlyRank ML internship, GyanVerse RAG capstone, BeyondWord, 188 Google Cloud badges, and technical proficiencies.",
+      "Sumit's verified resume is available for preview right inside this portfolio or as a direct PDF download. It highlights his FlyRank ML internship, GyanVerse RAG capstone, BeyondWord, 197 Google Cloud badges, and technical proficiencies.",
     action: { label: "Open Resume Preview", type: "resume" },
   },
   // 15. Contact & Hiring
@@ -164,9 +164,9 @@ Key projects:
 4. Airline Delay Prediction: Scikit-learn Random Forest classification pipeline with ROC-AUC of 0.70 (val) / 0.67 (holdout).
 5. AI-Based Exam Proctoring Research: Co-authored research on ML & Computer Vision for exam integrity under Mrs. Anamika Sharma.
 Key achievements:
-- Diamond League (Position #18) on Google Cloud Skills Boost with 188 skill badges, 48,371 points, and 12-day streak (verified at https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9).
+- Diamond League (Position #18) on Google Cloud Skills Boost with 197 skill badges, 53,995 points, and 12-day streak (verified at https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9).
 - Credly verified badges profile: https://www.credly.com/users/sumitdev2003/badges
-- LeetCode profile (@sumit2003dev) with 372 problems solved (103 Easy, 201 Medium, 68 Hard): https://leetcode.com/u/sumit2003dev/
+- LeetCode profile (@sumit2003dev) with 404 problems solved (109 Easy, 218 Medium, 77 Hard): https://leetcode.com/u/sumit2003dev/
 - Google Developer Profile: https://g.dev/sumit2003dev
 - Google Data Analytics Professional Curriculum with 94.87% overall performance.
 - Active GDG Lucknow member and Google Developer Program premium member.
@@ -287,7 +287,7 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
     const helpKeywords = ["help", "need help", "guide", "what can you do", "options", "commands", "how to use", "how does this work", "assist"];
     if (helpKeywords.some((hk) => clean.includes(hk))) {
       return {
-        text: "I'd be glad to help! Here are a few great questions you can ask me:\n• **'Tell me about GyanVerse AI'** — his multilingual RAG system with Sentence Transformers\n• **'What did Sumit do at FlyRank AI?'** — ML ranking models & HuggingFace data contracts\n• **'What is his Google Cloud Diamond League standing?'** — Position #18 with 187 badges and 48,322 points\n• **'Can I see his resume?'** — opens the interactive PDF document\n• **'What are his main skills?'** — Python, Scikit-learn, SQL, and GenAI",
+        text: "I'd be glad to help! Here are a few great questions you can ask me:\n• **'Tell me about GyanVerse AI'** — his multilingual RAG system with Sentence Transformers\n• **'What did Sumit do at FlyRank AI?'** — ML ranking models & HuggingFace data contracts\n• **'What is his Google Cloud Diamond League standing?'** — Position #18 with 197 badges and 53,995 points\n• **'Can I see his resume?'** — opens the interactive PDF document\n• **'What are his main skills?'** — Python, Scikit-learn, SQL, and GenAI",
         action: { label: "Open Resume Preview", type: "resume" },
       };
     }
@@ -316,7 +316,7 @@ export default function AskSumitAI({ onOpenResume }: AskSumitAIProps) {
       clean.includes("value")
     ) {
       return {
-        text: "Here is why Sumit is a strong fit for AI & Data Science teams:\n1. **Proven ML Delivery**: Hands-on industry internship at FlyRank AI, optimizing models against Precision@50.\n2. **Applied GenAI**: Architected GyanVerse, an end-to-end RAG system with Sentence Transformers & FAISS.\n3. **Relentless Drive**: Diamond League standing (Position #18) on Google Cloud Skills Boost with 187 badges & a 12-day streak.\n4. **Production Stack**: Advanced Python (93%), Scikit-learn, SQL, Pandas, and versioned data contracts.",
+        text: "Here is why Sumit is a strong fit for AI & Data Science teams:\n1. **Proven ML Delivery**: Hands-on industry internship at FlyRank AI, optimizing models against Precision@50.\n2. **Applied GenAI**: Architected GyanVerse, an end-to-end RAG system with Sentence Transformers & FAISS.\n3. **Relentless Drive**: Diamond League standing (Position #18) on Google Cloud Skills Boost with 197 badges & a 12-day streak.\n4. **Production Stack**: Advanced Python (93%), Scikit-learn, SQL, Pandas, and versioned data contracts.",
         action: { label: "Get in Touch / Hire", href: "#contact", type: "scroll" },
       };
     }

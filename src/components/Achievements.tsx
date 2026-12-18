@@ -173,7 +173,7 @@ export default function Achievements() {
 
   // LeetCode live metrics
   const liveLeetcode = useMemo(() => {
-    const totalSolved = leetcodeData?.totalSolved ?? defaultLeetcode[0].value ?? 372;
+    const totalSolved = leetcodeData?.totalSolved ?? defaultLeetcode[0].value ?? 404;
     const rating = leetcodeData?.contestRating ?? defaultLeetcode[1].value;
     const medHard =
       leetcodeData && typeof leetcodeData.mediumSolved === "number" && typeof leetcodeData.hardSolved === "number"
