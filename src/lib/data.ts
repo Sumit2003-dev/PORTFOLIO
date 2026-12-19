@@ -363,7 +363,7 @@ export const education = [
 export const achievements = [
   { label: "Diamond League Rank", value: 18, suffix: "th", prefix: "#", icon: "trophy" },
   { label: "Cloud Skill Badges", value: 198, suffix: "+", icon: "repo" },
-  { label: "Arcade Points", value: 54277, suffix: "", icon: "trophy" },
+  { label: "Arcade Points", value: 54637, suffix: "", icon: "trophy" },
   { label: "Events & Study Jams", value: 10, suffix: "+", icon: "git" },
 ];
 
