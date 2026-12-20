@@ -1,21 +1,21 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-19T08:47:29.066927+00:00",
+  "syncedAt": "2026-12-20T08:51:47.162001+00:00",
   "provider": "leetcode-graphql",
   "provenance": "Official LeetCode GraphQL public profile endpoint",
   "username": "sumit2003dev",
   "profileUrl": "https://leetcode.com/u/sumit2003dev/",
-  "ranking": 332009,
+  "ranking": 330682,
   "avatarUrl": "https://assets.leetcode.com/users/sumit2003dev/avatar_1793444124.png",
   "totalSolved": 405,
   "easySolved": 109,
   "mediumSolved": 218,
   "hardSolved": 78,
   "totalQuestions": {
-    "all": 4143,
-    "easy": 980,
-    "medium": 2162,
-    "hard": 1001
+    "all": 4151,
+    "easy": 982,
+    "medium": 2166,
+    "hard": 1003
   },
   "contestRating": null,
   "contestGlobalRank": null,
@@ -43,14 +43,9 @@
   },
   "activityCalendar": {
     "daysCount": 367,
-    "startDate": "2025-12-18",
-    "endDate": "2026-12-19",
+    "startDate": "2025-12-19",
+    "endDate": "2026-12-20",
     "days": [
-      {
-        "date": "2025-12-18",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-19",
         "count": 0,
@@ -1878,6 +1873,11 @@
       },
       {
         "date": "2026-12-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-20",
         "count": 0,
         "level": 0
       }
