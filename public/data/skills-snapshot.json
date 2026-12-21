@@ -1,12 +1,12 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-20T08:51:47.068668+00:00",
+  "syncedAt": "2026-12-21T09:53:15.154037+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Kumar Bharti",
     "league": "Diamond League",
-    "points": 54637,
-    "totalBadges": 198,
+    "points": 54696,
+    "totalBadges": 199,
     "provenance": "Direct server-side sync from public profile HTML",
     "privateDashboard": {
       "streakDays": 12,
@@ -25,6 +25,21 @@
     }
   },
   "badges": [
+    {
+      "id": "gcp-30468849",
+      "title": "Develop Gen AI Apps with Gemini and Streamlit",
+      "category": "Generative AI",
+      "earnedDate": "Dec 20, 2026",
+      "description": "Complete the intermediate Develop Gen AI Apps with Gemini and Streamlit skill badge course to demonstrate skills in text generation, applying function calls with the Python SDK and Gemini API, and deploying a Streamlit application with Cloud Run. In this course, you learn Gemini prompting, test Streamlit apps in Cloud Shell, and deploy them as Docker containers in Cloud Run. Explore other content in the Gemini Agent Ready (GEAR) program.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/rBIUKAi4C50ICYgOtPxignvdqM9cW8bFTo2LcUFGt64%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30468849"
+    },
     {
       "id": "gcp-30436156",
       "title": "Hill Climb Generative and Agentic Systems",
@@ -412,7 +427,7 @@
       "title": "Create and Manage AlloyDB Instances",
       "category": "Cloud Infrastructure",
       "earnedDate": "Oct 29, 2026",
-      "description": "Complete the introductory Create and Manage AlloyDB Instances skill badge to demonstrate skills in the following: performing core AlloyDB operations and tasks, migrating to AlloyDB from PostgreSQL, administering an AlloyDB database, and accelerating analytical queries using the AlloyDB Columnar Engine.",
+      "description": "Complete the introductory Create and Manage AlloyDB Instances skill badge to demonstrate skills in creating and managing AlloyDB for PostgreSQL clusters, instances, read pools, and backups; working with schemas and data in AlloyDB Studio; importing data from Cloud Storage; connecting securely with the AlloyDB Auth Proxy; migrating from PostgreSQL 16 using Database Migration Service and PostgreSQL tools; and accelerating analytical queries with the AlloyDB Columnar Engine.",
       "skills": [
         "Google Cloud",
         "Cloud"
