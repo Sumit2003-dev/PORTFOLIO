@@ -1,5 +1,112 @@
 [
   {
+    "id": "gcp-30493116",
+    "title": "Monitor and Log with Google Cloud Observability",
+    "category": "DevOps & SRE",
+    "earnedDate": "Dec 21, 2026",
+    "description": "Complete the introductory Monitor and Log with Google Cloud Observability skill badge course to demonstrate skills in the following: monitoring virtual machines in Compute Engine, utilizing Cloud Monitoring for multi-project oversight, extending monitoring and logging capabilities to Cloud Functions, creating and sending custom application metrics, and configuring Cloud Monitoring alerts based on custom metrics.",
+    "skills": [
+      "DevOps",
+      "CI/CD",
+      "Cloud Build",
+      "Monitoring"
+    ],
+    "iconType": "devops",
+    "imageUrl": "https://cdn.qwiklabs.com/y%2BTesuIvsKnrFb3Xtfp47Cu%2Fx%2FoX1YEXD0y%2Fs%2BPNRak%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30493116"
+  },
+  {
+    "id": "gcp-30492750",
+    "title": "Build a Website on Google Cloud",
+    "category": "DevOps & SRE",
+    "earnedDate": "Dec 21, 2026",
+    "description": "Earn the introductory skill badge by completing the Build a Website on Google Cloud skill badge course. This course is based on the Get Cooking in Cloud series and covers`:`Deploying a website on Cloud RunHosting a web app on Compute EngineCreating, deploying, and scaling your website on Google Kubernetes EngineMigrating from a monolithic application to a microservices architecture using Cloud Build",
+    "skills": [
+      "DevOps",
+      "CI/CD",
+      "Cloud Build",
+      "Monitoring"
+    ],
+    "iconType": "devops",
+    "imageUrl": "https://cdn.qwiklabs.com/vLbCm9dqTGstk0Ck0nY4zU8Z0ALwJpXi2i4OzMZAMxY%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30492750"
+  },
+  {
+    "id": "gcp-30492224",
+    "title": "Engineer Data for Predictive Modeling with BigQuery ML",
+    "category": "Data & BigQuery",
+    "earnedDate": "Dec 21, 2026",
+    "description": "Complete the intermediate Engineer Data for Predictive Modeling with BigQuery ML skill badge to demonstrate skills in the following: using Cloud Storage, Dataflow, and BigQuery to build extract, transform, and load (ETL) workflows; and building machine learning models using BigQuery ML.",
+    "skills": [
+      "BigQuery",
+      "Data Engineering",
+      "SQL"
+    ],
+    "iconType": "data",
+    "imageUrl": "https://cdn.qwiklabs.com/DTgxjT8f5xgaFaJ8BSzFpZuJ6x8MB8SkdR2TiI9GYbY%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30492224"
+  },
+  {
+    "id": "gcp-30492135",
+    "title": "Build a Secure Google Cloud Network",
+    "category": "Cloud Infrastructure",
+    "earnedDate": "Dec 21, 2026",
+    "description": "Earn a skill badge by completing the Build a Secure Google Cloud Network skill badge course, where you will learn about multiple networking-related resources to build, scale, and secure your applications on Google Cloud.",
+    "skills": [
+      "Google Cloud",
+      "Compute Engine",
+      "VPC"
+    ],
+    "iconType": "cloud",
+    "imageUrl": "https://cdn.qwiklabs.com/6Q5CNdqHERkyXinlT8VGnHRlkvvC7XbVI0jPXG3KmBs%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30492135"
+  },
+  {
+    "id": "gcp-30491961",
+    "title": "Implement Cloud Security Fundamentals on Google Cloud",
+    "category": "Security & IAM",
+    "earnedDate": "Dec 21, 2026",
+    "description": "Complete the intermediate Implement Cloud Security Fundamentals on Google Cloud skill badge course to demonstrate skills in the following: creating and assigning roles with Identity and Access Management (IAM); creating and managing service accounts; enabling private connectivity across virtual private cloud (VPC) networks; restricting application access using Identity-Aware Proxy; managing keys and encrypted data using Cloud Key Management Service (KMS); and creating a private Kubernetes cluster.",
+    "skills": [
+      "Cloud Security",
+      "IAM",
+      "Security Command Center"
+    ],
+    "iconType": "security",
+    "imageUrl": "https://cdn.qwiklabs.com/xira2p%2F3wlj6940tZP0W54GdMCwP144nYckzIpKbajY%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30491961"
+  },
+  {
+    "id": "gcp-30486548",
+    "title": "AI Boost Bites: Create Your Own Productivity Tools",
+    "category": "Generative AI",
+    "earnedDate": "Dec 21, 2026",
+    "description": "In this video, you'll learn to build a custom personal utility app using Gemini Canvas. You'll see how to write a detailed prompt to create a Pomodoro timer tailored to your specific needs, and then use follow-up prompts to adjust its visual design.",
+    "skills": [
+      "Gemini",
+      "Generative AI",
+      "Vertex AI"
+    ],
+    "iconType": "gemini",
+    "imageUrl": "https://cdn.qwiklabs.com/dDUUumpQ5VZuQeJ2DDoZDoa7WBEX7AXqMfNnHOoC4DE%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30486548"
+  },
+  {
+    "id": "gcp-30486475",
+    "title": "AI Boost Bites: Become a \"Vibe DJ\"",
+    "category": "Generative AI",
+    "earnedDate": "Dec 21, 2026",
+    "description": "In this video, you'll learn to build a working music synthesizer using a simple text prompt in Gemini Canvas. You'll see how to specify controls like waveform, attack, and sustain, and then interact with the generated instrument to create and experiment with your own unique sounds.",
+    "skills": [
+      "Gemini",
+      "Generative AI",
+      "Vertex AI"
+    ],
+    "iconType": "gemini",
+    "imageUrl": "https://cdn.qwiklabs.com/4xIkDvGm6GmKsryhZ2INZYHMsTFvJbZfFNC9ebw3uhU%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30486475"
+  },
+  {
     "id": "gcp-30468849",
     "title": "Develop Gen AI Apps with Gemini and Streamlit",
     "category": "Generative AI",
