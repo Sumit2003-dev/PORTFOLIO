@@ -1,5 +1,35 @@
 [
   {
+    "id": "gcp-30527077",
+    "title": "Build Google Cloud Infrastructure for AWS Professionals",
+    "category": "Security & IAM",
+    "earnedDate": "Dec 22, 2026",
+    "description": "Earn a skill badge by completing the Build Google Cloud Infrastructure for AWS Professionals course, where you learn how to configure IAM permission, orchestrate workloads using Kubernetes, host a web application using compute engine, and configure load balancing.",
+    "skills": [
+      "Cloud Security",
+      "IAM",
+      "Security Command Center"
+    ],
+    "iconType": "security",
+    "imageUrl": "https://cdn.qwiklabs.com/xkhBYIFqjTNxQfdaHUTQs%2BixUnkzTd5%2FDbgHmmWAEoc%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30527077"
+  },
+  {
+    "id": "gcp-30526040",
+    "title": "AI Boost Bites: Create a 3D Solar System",
+    "category": "Generative AI",
+    "earnedDate": "Dec 22, 2026",
+    "description": "This video covers how to use simple text prompts in Gemini Canvas to build an interactive 3D solar system simulation and add educational features to it.",
+    "skills": [
+      "Gemini",
+      "Generative AI",
+      "Vertex AI"
+    ],
+    "iconType": "gemini",
+    "imageUrl": "https://cdn.qwiklabs.com/eZcPYdGCow6AsgWkelM%2BRRpW8bR0zGiWgWAhsv56EYQ%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30526040"
+  },
+  {
     "id": "gcp-30493116",
     "title": "Monitor and Log with Google Cloud Observability",
     "category": "DevOps & SRE",

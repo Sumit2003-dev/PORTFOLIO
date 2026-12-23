@@ -38,7 +38,7 @@ export const profile = {
 export const stats = [
   { label: "Projects", value: 6, suffix: "+" },
   { label: "Certificates", value: 56, suffix: "+" },
-  { label: "Cloud Badges", value: 206, suffix: "+" },
+  { label: "Cloud Badges", value: 208, suffix: "+" },
   { label: "Internships", value: 1, suffix: "" },
 ];
 
@@ -362,13 +362,13 @@ export const education = [
 /* ================= ACHIEVEMENTS ================= */
 export const achievements = [
   { label: "Diamond League Rank", value: 18, suffix: "th", prefix: "#", icon: "trophy" },
-  { label: "Cloud Skill Badges", value: 206, suffix: "+", icon: "repo" },
-  { label: "Arcade Points", value: 55122, suffix: "", icon: "trophy" },
+  { label: "Cloud Skill Badges", value: 208, suffix: "+", icon: "repo" },
+  { label: "Arcade Points", value: 55248, suffix: "", icon: "trophy" },
   { label: "Events & Study Jams", value: 10, suffix: "+", icon: "git" },
 ];
 
 export const leetcode = [
-  { label: "Problems Solved", value: 410, suffix: "+" },
+  { label: "Problems Solved", value: 411, suffix: "+" },
   { label: "Contest Rating", value: null as number | null, suffix: "" },
   { label: "Medium / Hard", value: 301, suffix: "" },
   { label: "Hard Solved", value: 80, suffix: "" },
