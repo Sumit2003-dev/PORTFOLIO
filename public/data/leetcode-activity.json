@@ -1,11 +1,11 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-25T09:41:15.123138+00:00",
+  "syncedAt": "2026-12-26T09:14:18.770173+00:00",
   "provider": "leetcode-graphql",
   "provenance": "Official LeetCode GraphQL public profile endpoint",
   "username": "sumit2003dev",
   "profileUrl": "https://leetcode.com/u/sumit2003dev/",
-  "ranking": 321550,
+  "ranking": 321673,
   "avatarUrl": "https://assets.leetcode.com/users/sumit2003dev/avatar_1793444124.png",
   "totalSolved": 412,
   "easySolved": 110,
@@ -43,14 +43,9 @@
   },
   "activityCalendar": {
     "daysCount": 367,
-    "startDate": "2025-12-24",
-    "endDate": "2026-12-25",
+    "startDate": "2025-12-25",
+    "endDate": "2026-12-26",
     "days": [
-      {
-        "date": "2025-12-24",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-25",
         "count": 0,
@@ -1878,6 +1873,11 @@
       },
       {
         "date": "2026-12-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-26",
         "count": 0,
         "level": 0
       }
