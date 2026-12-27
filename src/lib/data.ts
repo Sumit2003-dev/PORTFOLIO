@@ -368,7 +368,7 @@ export const achievements = [
 ];
 
 export const leetcode = [
-  { label: "Problems Solved", value: 412, suffix: "+" },
+  { label: "Problems Solved", value: 413, suffix: "+" },
   { label: "Contest Rating", value: null as number | null, suffix: "" },
   { label: "Medium / Hard", value: 302, suffix: "" },
   { label: "Hard Solved", value: 81, suffix: "" },
