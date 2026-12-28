@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-27T09:38:32.085871+00:00",
+  "syncedAt": "2026-12-28T10:35:17.760605+00:00",
   "username": "Sumit2003-dev",
   "profile": {
     "name": "Sumit Kumar ",
@@ -12,9 +12,9 @@
   },
   "contributions": {
     "total": 120,
-    "daysCount": 365,
+    "daysCount": 366,
     "startDate": "2025-12-28",
-    "endDate": "2026-12-27",
+    "endDate": "2026-12-28",
     "days": [
       {
         "date": "2025-12-28",
@@ -1838,6 +1838,11 @@
       },
       {
         "date": "2026-12-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-28",
         "count": 0,
         "level": 0
       }

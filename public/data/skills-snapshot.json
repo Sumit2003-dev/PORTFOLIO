@@ -1,12 +1,12 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-27T09:38:31.997588+00:00",
+  "syncedAt": "2026-12-28T10:35:17.675759+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Kumar Bharti",
     "league": "Diamond League",
-    "points": 55248,
-    "totalBadges": 208,
+    "points": 55836,
+    "totalBadges": 215,
     "provenance": "Direct server-side sync from public profile HTML",
     "privateDashboard": {
       "streakDays": 12,
@@ -25,6 +25,111 @@
     }
   },
   "badges": [
+    {
+      "id": "gcp-30643797",
+      "title": "AI Boost Bites: Make Any Big Purchase with Confidence",
+      "category": "Generative AI",
+      "earnedDate": "Dec 28, 2026",
+      "description": "In this video, you'll learn to use Gemini Deep Research to make complex purchasing decisions with confidence. You'll see how to write a nuanced, personal prompt about your specific needs and receive a synthesized, comparative report that cuts through the clutter of online reviews.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/gBizjIiDeCVGDOsUEsGl3nVb6ojp9SMu73Jmpq08cBk%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30643797"
+    },
+    {
+      "id": "gcp-30643766",
+      "title": "AI Boost Bites: Animated Charts with Gemini",
+      "category": "Generative AI",
+      "earnedDate": "Dec 28, 2026",
+      "description": "This video covers how to use a simple text prompt in Gemini  Canvas to transform data into an engaging, animated bar chart  race visualization.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/dxMAqrpHPMHC2taPl%2BfOdLFMF6HgPk%2BoOCitzMiY%2Bbs%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30643766"
+    },
+    {
+      "id": "gcp-30630571",
+      "title": "AI Boost Bites: Turn Your Ideas into Animated Art",
+      "category": "Generative AI",
+      "earnedDate": "Dec 27, 2026",
+      "description": "In this video, you'll learn to create complex animated art using Gemini Canvas. You'll see how to write a descriptive prompt to generate a kinetic typography animation with distortion effects, and then use a follow-up prompt to completely change its color style.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/%2Fn5h%2FQW7BMUQO9VVer9e1g4KP89FtukxoYpZ2FxP2do%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30630571"
+    },
+    {
+      "id": "gcp-30630567",
+      "title": "AI Boost Bites: Your Personal AI Tutor",
+      "category": "Cloud Infrastructure",
+      "earnedDate": "Dec 27, 2026",
+      "description": "In this video, you'll learn to build a reusable, custom \"Study Guide Gem.\" You'll see how to write the core instructions for your Gem once, and then use it again and again to transform messy notes and articles into a perfectly structured study guide with a summary, outline, and glossary.",
+      "skills": [
+        "Google Cloud",
+        "Compute Engine",
+        "VPC"
+      ],
+      "iconType": "cloud",
+      "imageUrl": "https://cdn.qwiklabs.com/KQZxBTJX0hfBZZFpEKKxWrrBnAZ7YPsCc6QPHaiRQDU%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30630567"
+    },
+    {
+      "id": "gcp-30630555",
+      "title": "AI Boost Bites: Gamify Your Study Guides",
+      "category": "Generative AI",
+      "earnedDate": "Dec 27, 2026",
+      "description": "In this video, you'll learn to turn your study guides into interactive quizzes using Gemini Canvas. You'll see how to upload your notes and use a simple prompt to generate a quiz with multiple choice and fill-in-the-blank questions that provide immediate feedback.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/bNh%2F2CK6HZtjB4wVAuoeV%2B%2FCYrXWLtWobl8o649ElAc%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30630555"
+    },
+    {
+      "id": "gcp-30630546",
+      "title": "AI Boost Bites: Get Your Competitor's Playbook in Minutes",
+      "category": "Generative AI",
+      "earnedDate": "Dec 27, 2026",
+      "description": "In this video, you'll learn to use Gemini Deep Research to conduct competitive marketing analysis. You'll see how to submit a research prompt, approve the personalized research plan Gemini creates, and receive a detailed, synthesized report on competitor campaigns to inform your strategy.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/nPP%2BMxbvmYluT%2FuogNCdrdrFV3mStGYNZV5POUXmXjE%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30630546"
+    },
+    {
+      "id": "gcp-30630539",
+      "title": "AI Boost Bites: Build a Personalized Weather App",
+      "category": "Generative AI",
+      "earnedDate": "Dec 27, 2026",
+      "description": "In this video, you'll learn to build a working prototype of a personalized weather app using Gemini Canvas. You'll see how to specify the cities for a 7-day forecast and then use a follow-up prompt to change the app's theme to a minimal, dark mode interface.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/qvdFWe974jM%2Bkz36V4GM8IGSV718krquvNjox4T%2F8mk%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30630539"
+    },
     {
       "id": "gcp-30527077",
       "title": "Build Google Cloud Infrastructure for AWS Professionals",
