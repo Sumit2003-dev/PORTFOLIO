@@ -1,5 +1,95 @@
 [
   {
+    "id": "gcp-30686480",
+    "title": "AI Boost Bites: AI Magic in a Sheets Cell",
+    "category": "Cloud Infrastructure",
+    "earnedDate": "Dec 29, 2026",
+    "description": "This video covers how to use the =AI() function in Google Sheets to generate text, summarize feedback, and automatically categorize data right from a cell.",
+    "skills": [
+      "Google Cloud",
+      "Compute Engine",
+      "VPC"
+    ],
+    "iconType": "cloud",
+    "imageUrl": "https://cdn.qwiklabs.com/PgPykFiJ3iWvL9dsgRUci7%2FvF4f1OEGITS5MUvCBvGE%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30686480"
+  },
+  {
+    "id": "gcp-30684340",
+    "title": "AI Boost Bites: Become a Creative Mashup Artist",
+    "category": "Generative AI",
+    "earnedDate": "Dec 29, 2026",
+    "description": "This video covers a technique for creating 'mashup' images by generating a subject and scene separately, then using a final prompt to fuse them into one new image.",
+    "skills": [
+      "Gemini",
+      "Generative AI",
+      "Vertex AI"
+    ],
+    "iconType": "gemini",
+    "imageUrl": "https://cdn.qwiklabs.com/%2Bm4LFU1Smu3R3NUTzRYyoF7Hh0jSYed2a7DYPGP5SkI%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30684340"
+  },
+  {
+    "id": "gcp-30684276",
+    "title": "AI Boost Bites: Become an AI Art Director for Your World",
+    "category": "Generative AI",
+    "earnedDate": "Dec 29, 2026",
+    "description": "In this video, you'll learn to art direct your images in the Gemini app. You'll see how to use multi-turn editing to furnish an empty room step-by-step, and how to \"remix\" a photo by applying the color and texture of a butterfly's wings to a pair of rainboots.",
+    "skills": [
+      "Gemini",
+      "Generative AI",
+      "Vertex AI"
+    ],
+    "iconType": "gemini",
+    "imageUrl": "https://cdn.qwiklabs.com/HE8dGNMIAXqMr6nbtfV%2BBC2DxCRmEH7zXJCsZInIY%2F4%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30684276"
+  },
+  {
+    "id": "gcp-30684219",
+    "title": "AI Boost Bites: Create the Perfect Portrait",
+    "category": "Generative AI",
+    "earnedDate": "Dec 29, 2026",
+    "description": "In this video, you'll learn to create imaginative portraits in the Gemini app that maintain your likeness. You'll see how to use the \"Subject, Action, Scene, Style\" formula for better prompts, transport yourself into a vintage photo, and combine a photo of yourself and your dog into one new image.",
+    "skills": [
+      "Gemini",
+      "Generative AI",
+      "Vertex AI"
+    ],
+    "iconType": "gemini",
+    "imageUrl": "https://cdn.qwiklabs.com/LLAyZXUtIrp3WrU%2FG0o%2FHAs6ZlezviC%2FCtwIwz%2F%2BzNk%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30684219"
+  },
+  {
+    "id": "gcp-30684192",
+    "title": "AI Boost Bites: Streamline Event Planning with AI",
+    "category": "Generative AI",
+    "earnedDate": "Dec 29, 2026",
+    "description": "In this video, you'll learn to use an AI assistant to streamline large-scale event planning. You'll see how to prompt an AI to brainstorm off-site ideas, create fair groups for icebreakers, build a shuttle schedule based on arrival times, and analyze survey feedback for gains and losses.",
+    "skills": [
+      "Gemini",
+      "Generative AI",
+      "Vertex AI"
+    ],
+    "iconType": "gemini",
+    "imageUrl": "https://cdn.qwiklabs.com/YzUsNrTpe0qW4oj9u0Fw%2FikycyHURDB3JegW%2FE%2Fq5sk%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30684192"
+  },
+  {
+    "id": "gcp-30684179",
+    "title": "AI Boost Bites: Supercharge Research with Gemini",
+    "category": "Generative AI",
+    "earnedDate": "Dec 29, 2026",
+    "description": "In this video, you'll learn pro tips for conducting thorough competitive research with Gemini Deep Research. You'll see how to enhance a basic prompt by assigning a persona, specifying a table format for the output, and directing the AI to search specific sources like Reddit for richer insights.",
+    "skills": [
+      "Gemini",
+      "Generative AI",
+      "Vertex AI"
+    ],
+    "iconType": "gemini",
+    "imageUrl": "https://cdn.qwiklabs.com/hCRya0uuQ5srUiCcxr9kCen4jsc7ux4tHKWz1jU53s4%3D",
+    "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30684179"
+  },
+  {
     "id": "gcp-30643797",
     "title": "AI Boost Bites: Make Any Big Purchase with Confidence",
     "category": "Generative AI",
