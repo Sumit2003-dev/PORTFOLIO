@@ -1,12 +1,12 @@
 {
   "status": "success",
-  "syncedAt": "2026-12-31T09:57:54.117361+00:00",
+  "syncedAt": "2027-01-01T10:28:30.368032+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Kumar Bharti",
     "league": "Diamond League",
-    "points": 56214,
-    "totalBadges": 221,
+    "points": 56303,
+    "totalBadges": 222,
     "provenance": "Direct server-side sync from public profile HTML",
     "privateDashboard": {
       "streakDays": 12,
@@ -25,6 +25,21 @@
     }
   },
   "badges": [
+    {
+      "id": "gcp-30735224",
+      "title": "AI Boost Bites: Guided Learning with Gemini",
+      "category": "Generative AI",
+      "earnedDate": "Dec 31, 2026",
+      "description": "This video covers how to use the Guided Learning experience in Gemini, a collaborative AI partner that helps you build deep understanding through questions and interactive tools.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/arg%2FYTBbK4rdGuzYKSYwbbQVRGg110Qgwq5frgKHcDA%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30735224"
+    },
     {
       "id": "gcp-30686480",
       "title": "AI Boost Bites: AI Magic in a Sheets Cell",
