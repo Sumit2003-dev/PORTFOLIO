@@ -37,8 +37,8 @@ export interface GoogleDevBadge {
    NOT live real-time API feeds.
    ======================================================================== */
 export const skillsBoostStats = {
-  skillBadges: 222,
-  points: 56303,
+  skillBadges: 224,
+  points: 56481,
   league: "Diamond League",
   streakDays: 12,
   leaguePosition: 18,

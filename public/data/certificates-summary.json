@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "syncedAt": "2027-01-01T10:28:23.380988+00:00",
+  "syncedAt": "2027-01-02T09:44:45.028025+00:00",
   "provenance": "Automated scan of public/uploads/ verified against src/lib/certificatesData.ts",
   "totalCertificates": 56,
   "pdfBacked": 52,

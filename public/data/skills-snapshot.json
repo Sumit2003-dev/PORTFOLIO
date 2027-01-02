@@ -1,12 +1,12 @@
 {
   "status": "success",
-  "syncedAt": "2027-01-01T10:28:30.368032+00:00",
+  "syncedAt": "2027-01-02T09:44:51.313148+00:00",
   "source": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9",
   "profile": {
     "name": "Sumit Kumar Bharti",
     "league": "Diamond League",
-    "points": 56303,
-    "totalBadges": 222,
+    "points": 56481,
+    "totalBadges": 224,
     "provenance": "Direct server-side sync from public profile HTML",
     "privateDashboard": {
       "streakDays": 12,
@@ -25,6 +25,36 @@
     }
   },
   "badges": [
+    {
+      "id": "gcp-30746651",
+      "title": "AI Boost Bites: Build Slides Fast with Gemini",
+      "category": "Generative AI",
+      "earnedDate": "Jan 1, 2027",
+      "description": "This video covers how to use Gemini in Google Slides to create polished presentations by referencing Google Drive files and generating custom images from text prompts.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/Uf4PhmKrrr%2BmUntV%2F2nOWDCNB4sdC3zmjPeV53jttd0%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30746651"
+    },
+    {
+      "id": "gcp-30746281",
+      "title": "AI Boost Bites: Talk to Your Data in Sheets",
+      "category": "Generative AI",
+      "earnedDate": "Jan 1, 2027",
+      "description": "In this video, you'll learn to use the \"Ask Gemini\" feature in Google Sheets to manage your data with natural language. You'll see how to ask Gemini to create dropdowns, highlight sales data, create a pivot table, filter by month, and sort by revenue.",
+      "skills": [
+        "Gemini",
+        "Generative AI",
+        "Vertex AI"
+      ],
+      "iconType": "gemini",
+      "imageUrl": "https://cdn.qwiklabs.com/8myJgVF9zd3TvzitBW8%2BbNo4GIDkrKG7ClLagKPE4nk%3D",
+      "verificationUrl": "https://www.skills.google/public_profiles/d8429119-44bb-443a-8563-87b7953f74e9/badges/30746281"
+    },
     {
       "id": "gcp-30735224",
       "title": "AI Boost Bites: Guided Learning with Gemini",
